@@ -290,7 +290,7 @@ $(function () {
                               const errMsg = xhr.status === 404 ? 'Page not found (404)' : 'Failed to load content.';
                               if (window.showToast) window.showToast(errMsg, 'error');
                               $mc.html(`
-                                    <div class="p-12 text-center glass rounded-[3rem] border-2 border-dashed border-red-100 mt-8">
+                                    <div class="p-12 text-center glass rounded-[3rem] border-2 border-dashed border-red-100 mt-8 mx-8">
                                           <div class="size-20 bg-red-50 rounded-full flex items-center justify-center mx-auto mb-6">
                                                 <i class="bx bx-signal-slash text-4xl text-red-500"></i>
                                           </div>
@@ -641,8 +641,10 @@ $(function () {
       $("#sideLessonPlans").on("click", e => { e.preventDefault(); loadPage(BASE_URL + "staff/pages/lesson_plans.php"); });
       $("#sideTimetableStaff").on("click", e => { e.preventDefault(); loadPage(BASE_URL + "staff/pages/timetable.php"); });
       $("#sideAssignmentsStudent").on("click", e => { e.preventDefault(); loadPage(BASE_URL + "student/pages/assignments.php"); });
-      $("#sideAssignments").on("click", e => { e.preventDefault(); loadPage(BASE_URL + "staff/pages/assignments.php"); });
-      $("#sideStaffPasses").on("click", e => { e.preventDefault(); loadPage(BASE_URL + "staff/pages/hall_passes.php"); });
+      $("#sideParentComplaints").on("click", e => { e.preventDefault(); loadPage(BASE_URL + "parent/pages/complaints.php"); });
+      $("#sideParentHome").on("click", e => { e.preventDefault(); window.location.href = BASE_URL + "parent/index.php"; });
+      $(document).on("click", "#sideAssignments", e => { e.preventDefault(); loadPage(BASE_URL + "staff/pages/assignments.php"); });
+      $(document).on("click", "#sideStaffPasses", e => { e.preventDefault(); loadPage(BASE_URL + "staff/pages/hall_passes.php"); });
 
       // Admin sidebar dynamic page loading
       $("#homepage").on("click", e => { e.preventDefault(); loadPage("index.php #mainContent > *"); });
@@ -680,6 +682,7 @@ $(function () {
       $("#transport").on("click", e => { e.preventDefault(); loadPage(BASE_URL + "admin/pages/transport.php"); });
       $("#inventory").on("click", e => { e.preventDefault(); loadPage(BASE_URL + "admin/pages/inventory.php"); });
       $("#physicalLibrary").on("click", e => { e.preventDefault(); loadPage(BASE_URL + "admin/pages/physical_library.php"); });
+      $("#parentComplaints").on("click", e => { e.preventDefault(); loadPage(BASE_URL + "admin/pages/complaints.php"); });
 
       // HR routing
       $("#hrStaffDirectory").on("click", e => { e.preventDefault(); loadPage(BASE_URL + "admin/pages/hr_staff_directory.php"); });
@@ -799,7 +802,7 @@ $(function () {
 
                   // Visual feedback: loading state
                   const originalHtml = $btn.html();
-                  $btn.html('<i class="bx bx-loader-alt bx-spin"></i>').prop('disabled', true);
+                  $btn.html('<i class="bx bx-loader-dots"></i>').prop('disabled', true);
 
                         $.ajax({
                               url: BASE_URL + 'admin/auth/mark_read.php',

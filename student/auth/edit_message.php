@@ -1,5 +1,5 @@
 <?php
-session_start();
+
 require_once __DIR__ . '/../../connections/db.php';
 header('Content-Type: application/json');
 

@@ -45,7 +45,7 @@ if ($action === 'generate') {
     Format the output as pure JSON containing an array of objects. Each object must have the following keys: 'question_text', 'option_a', 'option_b', 'option_c', 'option_d', 'correct_answer' (which must be 'A', 'B', 'C', or 'D' mapping to the EXACT key letter string). Do not include any other text, markdown blocks, or explanations. Just the JSON array.";
 
     $data = [
-        "model" => "llama-3.3-70b-versatile",
+        "model" => "openai/gpt-oss-120b",
         "messages" => [
             [
                 "role" => "system",
@@ -213,7 +213,7 @@ The lesson plan should strictly follow this format (use clear Markdown headings)
 Provide only the text content of the lesson plan. No casual conversational intro or outro. Be thorough and practical.";
 
     $data = [
-        "model" => "llama-3.3-70b-versatile",
+        "model" => "openai/gpt-oss-120b",
         "messages" => [
             [
                 "role" => "system",

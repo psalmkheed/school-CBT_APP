@@ -1,5 +1,7 @@
 <?php
+session_name('school_app');
 session_start();
+
 session_unset();
 session_destroy();
 

@@ -18,7 +18,7 @@ $exams = $exam_stmt->fetchAll(PDO::FETCH_OBJ);
 
 <div class="fadeIn w-full p-4 md:p-8">
     <div class="mb-8">
-        <h1 class="text-2xl font-semibold text-gray-800">Bulk Data Import</h1>
+        <h1 class="text-lg font-bold text-gray-800">Bulk Data Import</h1>
         <p class="text-sm text-gray-500 mt-1">Scale your school operations by importing records in bulk via CSV files.</p>
     </div>
 

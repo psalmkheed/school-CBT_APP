@@ -1,5 +1,4 @@
 <?php
-session_start();
 header('Content-Type: application/json');
 require '../../connections/db.php';
 require_once '../../connections/functions.php';

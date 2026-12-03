@@ -51,7 +51,7 @@ $totalPages = ceil($totalRecords / $limit);
                     <?php endif; ?>
                     <div>
                         <p class="staff-fullname text-sm font-bold text-gray-800"><?= htmlspecialchars(ucfirst($row->first_name) . ' ' . ucfirst($row->surname)) ?></p>
-                        <p class="text-[10px] font-semibold text-gray-400 uppercase tracking-tight"><?= htmlspecialchars($row->user_id) ?></p>
+                        <p class="text-[10px] font-semibold text-gray-400 uppercase"><?= htmlspecialchars($row->user_id) ?></p>
                     </div>
                 </div>
             </td>

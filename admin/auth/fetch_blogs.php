@@ -1,5 +1,4 @@
 <?php
-session_start();
 require '../../connections/db.php';
 
 if (!isset($_SESSION['role']) || !in_array($_SESSION['role'], ['admin', 'super'])) {
@@ -24,7 +23,7 @@ foreach ($blogs as $item) {
     echo '  <p class="text-sm font-bold text-gray-800 break-words max-w-[200px]">' . htmlspecialchars($item['blog_title']) . '</p>';
     echo '</td>';
     echo '<td class="px-6 py-4">';
-    echo '  <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest bg-emerald-100 text-emerald-700">' . htmlspecialchars($item['blog_category']) . '</span>';
+    echo '  <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-bold uppercase bg-emerald-100 text-emerald-700">' . htmlspecialchars($item['blog_category']) . '</span>';
     echo '</td>';
     echo '<td class="px-6 py-4">';
     echo '  <img src="' . $imagePath . '" alt="Cover" class="w-12 h-12 rounded-lg object-cover shadow-sm border border-gray-100">';

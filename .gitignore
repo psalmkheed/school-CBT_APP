@@ -7,6 +7,7 @@ dist/
 build/
 .next/
 out/
+_dev_scripts
 
 # Environment variables
 .env

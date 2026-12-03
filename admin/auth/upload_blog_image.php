@@ -2,6 +2,8 @@
 session_start();
 header('Content-Type: application/json');
 
+$base = "../";
+
 $uploadDir = '../../uploads/blogs/';
 if (!is_dir($uploadDir))
       mkdir($uploadDir, 0777, true);

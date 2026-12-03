@@ -1,8 +1,8 @@
 <!-- notification full screen -->
-<div class="fixed inset-0 bg-black/90 h-screen z-[99999] translate-x-[-50%] opacity-0 pointer-events-none transition-all duration-700 backdrop-blur-md hidden"
+<div class="fixed inset-0 bg-black/50 h-screen z-[99999] translate-x-[-50%] opacity-0 pointer-events-none transition-all duration-700 backdrop-blur-md hidden"
       id="notification_screen">
       <!-- notification area -->
-      <div class="lg:w-[33%] md:w-[50%] w-[100%] h-screen glass border-l border-white/20 overflow-y-auto float-right shadow-2xl relative"
+      <div class="lg:w-[33%] md:w-[50%] w-full h-screen glass border-l border-white/20 overflow-y-auto float-right shadow-2xl relative"
             id="notification_area">
             <!-- Header -->
             <div
@@ -48,13 +48,12 @@
                                     <div
                                           class="bg-white/50 dark:bg-black/5 p-3 rounded-2xl text-gray-600 text-sm leading-relaxed font-medium mb-4">
                                           <?php
-                                                $message = $msg->message;
-                                                $replacements = [
-                                                      '{firstname}' => $user->first_name ?? 'User',
+                                          $message = $msg->message;
+                                          $replacements = [
+                                                '{firstname}' => $user->first_name ?? 'User',
                                                 '{lastname}' => $user->surname ?? '',
                                                 '{fullname}' => (ucfirst($user->surname ?? '')) . ' ' . (ucfirst($user->first_name ?? 'User')),
                                                 '{role}' => ucfirst($_SESSION['role'] ?? 'User'),
-                                                '{school_name}' => strtoupper($result->school_name) ?? '',
                                                 '{sender}' => ucfirst($msg->username) ?? '',
                                           ];
                                           $processed_msg = str_ireplace(array_keys($replacements), array_values($replacements), $message);
@@ -71,7 +70,7 @@
                                                 <button type="button"
                                                       class="mark-read-btn flex items-center gap-1.5 px-3 py-1.5 bg-blue-600 text-white text-[10px] font-semibold uppercase tracking-widest rounded-xl shadow-lg shadow-blue-200 hover:bg-blue-700 active-shrink transition-all transition-all cursor-pointer"
                                                       data-id="<?= $msg->id ?>">
-                                                      <i class="bx bx-check-double text-sm"></i> Done
+                                                      <i class="bx bx-checks text-sm"></i> Mark Read
                                                 </button>
                                           <?php else: ?>
                                                 <span class="flex items-center gap-1 text-gray-400 text-[10px] font-semibold uppercase tracking-widest">

@@ -3,7 +3,7 @@
 <!-- Floating Trigger Button -->
 <button id="eduBotToggle"
     onclick="toggleEduBot()"
-    class="fixed bottom-24 right-4 md:bottom-8 md:right-8 z-[500] size-14 rounded-full bg-gradient-to-br from-violet-600 to-purple-700 text-white shadow-2xl shadow-violet-300/50 flex items-center justify-center transition-all hover:scale-110 active:scale-95 border-2 border-white/30"
+    class="fixed bottom-24 right-4 md:bottom-8 md:right-8 z-500 size-14 rounded-full bg-gradient-to-br from-violet-600 to-purple-700 text-white shadow-2xl shadow-violet-300/50 flex items-center justify-center transition-all hover:scale-110 active:scale-95 border-2 border-white/30"
     data-tippy-content="Ask EduBot — AI Support">
     <i class="bx bx-robot text-2xl" id="eduBotBtnIcon"></i>
     <!-- Pulse ring when closed -->
@@ -15,7 +15,7 @@
 
 <!-- Chat Panel -->
 <div id="eduBotPanel"
-    class="hidden fixed z-[500] bg-white rounded-3xl shadow-2xl shadow-gray-300/60 border border-gray-100 flex flex-col overflow-hidden fadeIn"
+    class="hidden fixed z-500 bg-white rounded-3xl shadow-2xl shadow-gray-300/60 border border-gray-100 flex flex-col overflow-hidden fadeIn"
     style="
         bottom: 6.5rem; right: 1rem;
         width: min(calc(100vw - 2rem), 380px);
@@ -29,7 +29,7 @@
                 <i class="bx bx-robot text-white text-xl"></i>
             </div>
             <div>
-                <h3 class="font-semibold text-white text-sm"><?= strtoupper($result->school_name) ?> EduBot</h3>
+                <h3 class="font-semibold text-white text-sm"><?= strtoupper(explode(" ", $result->school_name)[0]) ?> EduBot</h3>
                 <div class="flex items-center gap-1.5">
                     <span class="size-2 rounded-full bg-green-400 animate-pulse"></span>
                     <span class="text-white/70 text-[10px] font-semibold">AI Support · Always Online</span>
@@ -54,7 +54,7 @@
                 <i class="bx bx-robot text-violet-600 text-sm"></i>
             </div>
             <div class="bg-gray-50 border border-gray-100 rounded-2xl rounded-bl-sm px-4 py-3 max-w-[80%]">
-                <p class="text-xs text-gray-700 leading-relaxed">👋 Hi! I'm <?= strtoupper($result->school_name) ?> <strong>EduBot</strong>, your AI support assistant. I can help you with anything about this school portal. What do you need? 😊</p>
+                <p class="text-xs text-gray-700 leading-relaxed">👋 Hi! I'm <strong><?= ucwords(explode(" ", $result->school_name)[0]) ?> EduBot</strong>, your AI support assistant. I can help you with anything about this school portal. What do you need? 😊</p>
             </div>
         </div>
     </div>
@@ -83,48 +83,48 @@
 </div>
 
 <script>
-// ── EduBot Chat Widget ────────────────────────────────────────────────────
-let eduBotOpen = false;
+    // ── EduBot Chat Widget ────────────────────────────────────────────────────
+    let eduBotOpen = false;
 
-function toggleEduBot() {
-    const panel = document.getElementById('eduBotPanel');
-    const ping  = document.getElementById('eduBotPing');
-    const icon  = document.getElementById('eduBotBtnIcon');
+    function toggleEduBot() {
+        const panel = document.getElementById('eduBotPanel');
+        const ping = document.getElementById('eduBotPing');
+        const icon = document.getElementById('eduBotBtnIcon');
 
-    eduBotOpen = !eduBotOpen;
-    panel.classList.toggle('hidden', !eduBotOpen);
+        eduBotOpen = !eduBotOpen;
+        panel.classList.toggle('hidden', !eduBotOpen);
 
-    if (eduBotOpen) {
-        ping.classList.add('hidden');
-        icon.className = 'bx bx-x text-2xl';
-        setTimeout(() => document.getElementById('eduBotInput').focus(), 150);
-        scrollEduBot();
-    } else {
-        icon.className = 'bx bx-robot text-2xl';
+        if (eduBotOpen) {
+            ping.classList.add('hidden');
+            icon.className = 'bx bx-x text-2xl';
+            setTimeout(() => document.getElementById('eduBotInput').focus(), 150);
+            scrollEduBot();
+        } else {
+            icon.className = 'bx bx-robot text-2xl';
+        }
     }
-}
 
-function scrollEduBot() {
-    const msgs = document.getElementById('eduBotMessages');
-    msgs.scrollTop = msgs.scrollHeight;
-}
+    function scrollEduBot() {
+        const msgs = document.getElementById('eduBotMessages');
+        msgs.scrollTop = msgs.scrollHeight;
+    }
 
-function appendMsg(text, role) {
-    const msgs = document.getElementById('eduBotMessages');
+    function appendMsg(text, role) {
+        const msgs = document.getElementById('eduBotMessages');
 
-    if (role === 'user') {
-        msgs.insertAdjacentHTML('beforeend', `
+        if (role === 'user') {
+            msgs.insertAdjacentHTML('beforeend', `
             <div class="flex justify-end edubot-msg">
                 <div class="bg-violet-600 text-white rounded-2xl rounded-br-sm px-4 py-3 max-w-[80%]">
                     <p class="text-xs leading-relaxed">${escHtml(text)}</p>
                 </div>
             </div>`);
-    } else {
-        // Convert newlines and markdown-bold to HTML
-        const formatted = escHtml(text)
-            .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-            .replace(/\n/g, '<br>');
-        msgs.insertAdjacentHTML('beforeend', `
+        } else {
+            // Convert newlines and markdown-bold to HTML
+            const formatted = escHtml(text)
+                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                .replace(/\n/g, '<br>');
+            msgs.insertAdjacentHTML('beforeend', `
             <div class="flex items-end gap-2 edubot-msg">
                 <div class="size-7 rounded-full bg-violet-100 flex items-center justify-center shrink-0">
                     <i class="bx bx-robot text-violet-600 text-sm"></i>
@@ -133,13 +133,13 @@ function appendMsg(text, role) {
                     <p class="text-xs text-gray-700 leading-relaxed">${formatted}</p>
                 </div>
             </div>`);
+        }
+        scrollEduBot();
     }
-    scrollEduBot();
-}
 
-function appendTyping() {
-    const msgs = document.getElementById('eduBotMessages');
-    msgs.insertAdjacentHTML('beforeend', `
+    function appendTyping() {
+        const msgs = document.getElementById('eduBotMessages');
+        msgs.insertAdjacentHTML('beforeend', `
         <div class="flex items-end gap-2 edubot-msg" id="eduBotTyping">
             <div class="size-7 rounded-full bg-violet-100 flex items-center justify-center shrink-0">
                 <i class="bx bx-robot text-violet-600 text-sm"></i>
@@ -152,67 +152,71 @@ function appendTyping() {
                 </div>
             </div>
         </div>`);
-    scrollEduBot();
-}
-
-function sendEduBot() {
-    const input = document.getElementById('eduBotInput');
-    const msg   = input.value.trim();
-    if (!msg) return;
-
-    // Hide quick prompts after first message
-    document.getElementById('eduBotQuickPrompts').classList.add('hidden');
-
-    input.value = '';
-    appendMsg(msg, 'user');
-    appendTyping();
-
-    const sendBtn = document.getElementById('eduBotSendBtn');
-    sendBtn.disabled = true;
-    input.disabled = true;
-
-    $.ajax({
-        url: BASE_URL + 'auth/ai_support.php',
-        type: 'POST',
-        data: { message: msg },
-        dataType: 'json',
-        success: function(res) {
-            document.getElementById('eduBotTyping')?.remove();
-            if (res.success) {
-                appendMsg(res.reply, 'robot');
-            } else {
-                appendMsg('Sorry, I ran into an issue. Please try again.', 'robot');
-            }
-        },
-        error: function() {
-            document.getElementById('eduBotTyping')?.remove();
-            appendMsg('⚠️ Connection issue. Please check your internet and try again.', 'robot');
-        },
-        complete: function() {
-            sendBtn.disabled = false;
-            input.disabled = false;
-            input.focus();
-        }
-    });
-}
-
-function sendEduBotQuick(text) {
-    document.getElementById('eduBotInput').value = text;
-    sendEduBot();
-}
-
-function clearEduBot() {
-    const msgs = document.getElementById('eduBotMessages');
-    // Keep only the welcome message (first child)
-    while (msgs.children.length > 1) {
-        msgs.removeChild(msgs.lastChild);
+        scrollEduBot();
     }
-    document.getElementById('eduBotQuickPrompts').classList.remove('hidden');
-    // Clear server-side history via a flag
-    $.post(BASE_URL + 'auth/ai_support.php', { message: '__clear__' });
-}
 
-function escHtml(str) {
-    return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-}
+    function sendEduBot() {
+        const input = document.getElementById('eduBotInput');
+        const msg = input.value.trim();
+        if (!msg) return;
+
+        // Hide quick prompts after first message
+        document.getElementById('eduBotQuickPrompts').classList.add('hidden');
+
+        input.value = '';
+        appendMsg(msg, 'user');
+        appendTyping();
+
+        const sendBtn = document.getElementById('eduBotSendBtn');
+        sendBtn.disabled = true;
+        input.disabled = true;
+
+        $.ajax({
+            url: BASE_URL + 'auth/ai_support.php',
+            type: 'POST',
+            data: {
+                message: msg
+            },
+            dataType: 'json',
+            success: function(res) {
+                document.getElementById('eduBotTyping')?.remove();
+                if (res.success) {
+                    appendMsg(res.reply, 'robot');
+                } else {
+                    appendMsg('Sorry, I ran into an issue. Please try again.', 'robot');
+                }
+            },
+            error: function() {
+                document.getElementById('eduBotTyping')?.remove();
+                appendMsg('⚠️ Connection issue. Please check your internet and try again.', 'robot');
+            },
+            complete: function() {
+                sendBtn.disabled = false;
+                input.disabled = false;
+                input.focus();
+            }
+        });
+    }
+
+    function sendEduBotQuick(text) {
+        document.getElementById('eduBotInput').value = text;
+        sendEduBot();
+    }
+
+    function clearEduBot() {
+        const msgs = document.getElementById('eduBotMessages');
+        // Keep only the welcome message (first child)
+        while (msgs.children.length > 1) {
+            msgs.removeChild(msgs.lastChild);
+        }
+        document.getElementById('eduBotQuickPrompts').classList.remove('hidden');
+        // Clear server-side history via a flag
+        $.post(BASE_URL + 'auth/ai_support.php', {
+            message: '__clear__'
+        });
+    }
+
+    function escHtml(str) {
+        return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
 </script>

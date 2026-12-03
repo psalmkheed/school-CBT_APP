@@ -1,23 +1,30 @@
 <?php
-session_start();
+session_name('school_app');
 header('Content-Type: application/json');
 require '../../connections/db.php';
 
+// defining $response
 $response = [
       "status" => "error",
       "message" => ""
 ];
 
-if (!in_array($_SESSION['role'], ['admin', 'super'])) {
-      echo json_encode(["status" => "error", "message" => "Unauthorized"]);
+if (isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] !== 'POST') {
+      $response['message'] = 'Invalid Request';
+      echo json_encode($response);
       exit;
 }
 
-
+// check if currrent user is an admin or a super admin
+if (!in_array($_SESSION['role'], ['admin', 'super'])) {
+      $response['message'] = "Unauthorized";
+      echo json_encode($response);
+      exit;
+}
 
 // Collect & trim inputs
 $first_name = trim($_POST["first_name"] ?? '');
-$surname = trim($_POST["surname"] ?? ''); // Using surname internally for backwards compatibility where hardcoded, or replace fully below
+$surname = trim($_POST["surname"] ?? '');
 $other_name = trim($_POST["other_name"] ?? '');
 $user_id = trim($_POST["user_id"] ?? '');
 $class_name = $_POST["class"] ?? '';
@@ -35,8 +42,10 @@ $admission_date = trim($_POST["admission_date"] ?? '');
 $date_of_birth = trim($_POST["date_of_birth"] ?? '');
 
 // Convert empty dates to null
-if(empty($admission_date)) $admission_date = null;
-if(empty($date_of_birth)) $date_of_birth = null;
+if (empty($admission_date))
+      $admission_date = null;
+if (empty($date_of_birth))
+      $date_of_birth = null;
 
 // Validate required fields
 if (
@@ -67,13 +76,18 @@ if ($password !== $confirm_password) {
 
 // Check if user already exists
 $user_check = $conn->prepare("SELECT id FROM users WHERE user_id = :user_id");
-$user_check->execute([':user_id' => $user_id]);
+$user_check->execute(
+      [
+            ':user_id' => $user_id
+      ]
+);
 
 if ($user_check->fetch()) {
       $response["message"] = "User with User ID $user_id already exists";
       echo json_encode($response);
       exit;
 }
+
 
 // Handle Profile Photo Upload
 $profile_photo_path = null;
@@ -84,12 +98,13 @@ if (isset($_FILES['profile_photo']) && $_FILES['profile_photo']['error'] === UPL
       $file_size = $_FILES['profile_photo']['size'];
       $ext = strtolower(pathinfo($file_name, PATHINFO_EXTENSION));
 
+      // if profile photo not in array
       if (!in_array($ext, $allowed_ext)) {
             $response["message"] = "Invalid image format. Only JPG, PNG, WEBP allowed.";
             echo json_encode($response);
             exit;
       }
-      
+      // if profile photo > 2MB
       if ($file_size > (2 * 1024 * 1024)) {
             $response["message"] = "Image size exceeds 2MB limit.";
             echo json_encode($response);
@@ -98,11 +113,11 @@ if (isset($_FILES['profile_photo']) && $_FILES['profile_photo']['error'] === UPL
 
       $new_name = uniqid('profile_') . time() . '.' . $ext;
       $dest_dir = '../../uploads/profile_photos/';
-      
+
       if (!is_dir($dest_dir)) {
             mkdir($dest_dir, 0777, true);
       }
-      
+
       if (move_uploaded_file($file_tmp, $dest_dir . $new_name)) {
             $profile_photo_path = $new_name; // just store the specific filename, navbar.php handles prefix
       }
@@ -144,11 +159,11 @@ $check_config = $conn->query("SELECT school_name, notify_welcome_email FROM scho
 $config = $check_config->fetch(PDO::FETCH_ASSOC);
 
 if ($config && ($config['notify_welcome_email'] ?? 0) == 1 && filter_var($user_id, FILTER_VALIDATE_EMAIL)) {
-    $school_name = htmlspecialchars($config['school_name'] ?? 'The School');
-    $role_label = ucfirst($user_role);
-    $subject = "Welcome to $school_name ($role_label Portal)";
-    
-    $messageHTML = "
+      $school_name = htmlspecialchars($config['school_name'] ?? 'The School');
+      $role_label = ucfirst($user_role);
+      $subject = "Welcome to $school_name ($role_label Portal)";
+
+      $messageHTML = "
     <div style='font-family: Arial, sans-serif; background-color: #f6f9fc; padding: 30px;'>
         <div style='max-width: 600px; margin: 0 auto; background: #ffffff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);'>
             <h2 style='color: #16a34a; margin-bottom: 15px'>Welcome, " . htmlspecialchars($first_name) . "!</h2>
@@ -167,9 +182,9 @@ if ($config && ($config['notify_welcome_email'] ?? 0) == 1 && filter_var($user_i
         </div>
     </div>";
 
-    $messageAlt = "Welcome, $first_name! Your $role_label account for $school_name has been created.\n\nLogin Credentials:\nUser ID: $user_id\nPassword: $password\n\nPlease login at: " . APP_URL . "auth/login.php and change your password immediately.";
-    
-    send_school_email($conn, $user_id, $subject, $messageHTML, $messageAlt);
+      $messageAlt = "Welcome, $first_name! Your $role_label account for $school_name has been created.\n\nLogin Credentials:\nUser ID: $user_id\nPassword: $password\n\nPlease login at: " . APP_URL . "auth/login.php and change your password immediately.";
+
+      send_school_email($conn, $user_id, $subject, $messageHTML, $messageAlt);
 }
 
 $response["status"] = "success";

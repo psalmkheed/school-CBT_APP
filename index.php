@@ -13,8 +13,7 @@ $check_config->execute();
 if ($check_config->rowCount() > 0) {
       header("Location: {$base}auth/splash.php");
       exit();
-}
-;
+};
 // -------------------------------------------------------------//
 
 
@@ -67,20 +66,20 @@ $dev_name = '<p class="absolute bottom-0 left-0 right-0 text-center text-sm text
 
                         <div class="p-6 flex flex-col gap-5">
                               <div class="flex flex-col gap-1.5">
-                                    <label for="school_logo" class="text-xs font-semibold text-gray-500 uppercase tracking-wide">School Logo</label>
+                                    <label for="school_logo" class="text-xs font-semibold text-gray-500 uppercase">School Logo</label>
                                     <input type="file" name="school_logo" id="school_logo"
                                           class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-red-400 focus:border-transparent transition file:mr-4 file:py-1 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-red-50 file:text-red-600 hover:file:bg-red-100 cursor-pointer">
                               </div>
 
                               <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     <div class="flex flex-col gap-1.5">
-                                          <label for="school_name" class="text-xs font-semibold text-gray-500 uppercase tracking-wide">School Name</label>
+                                          <label for="school_name" class="text-xs font-semibold text-gray-500 uppercase">School Name</label>
                                           <input type="text" name="school_name" id="school_name"
                                                 class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-red-400 focus:border-transparent transition"
                                                 placeholder="Enter school name">
                                     </div>
                                     <div class="flex flex-col gap-1.5">
-                                          <label for="school_tagline" class="text-xs font-semibold text-gray-500 uppercase tracking-wide">School Tagline</label>
+                                          <label for="school_tagline" class="text-xs font-semibold text-gray-500 uppercase">School Tagline</label>
                                           <input type="text" name="school_tagline" id="school_tagline"
                                                 class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-red-400 focus:border-transparent transition"
                                                 placeholder="Enter school tagline">
@@ -89,12 +88,12 @@ $dev_name = '<p class="absolute bottom-0 left-0 right-0 text-center text-sm text
 
                               <div class="grid grid-cols-2 gap-4">
                                     <div class="flex flex-col gap-1.5">
-                                          <label for="school_primary_color" class="text-xs font-semibold text-gray-500 uppercase tracking-wide">Primary Color</label>
+                                          <label for="school_primary_color" class="text-xs font-semibold text-gray-500 uppercase">Primary Color</label>
                                           <input type="color" name="school_primary_color" id="school_primary_color"
                                                 class="w-full border border-gray-200 rounded-xl p-1.5 h-11 focus:outline-none focus:ring-2 focus:ring-red-400 focus:border-transparent transition cursor-pointer">
                                     </div>
                                     <div class="flex flex-col gap-1.5">
-                                          <label for="school_secondary_color" class="text-xs font-semibold text-gray-500 uppercase tracking-wide">Secondary Color</label>
+                                          <label for="school_secondary_color" class="text-xs font-semibold text-gray-500 uppercase">Secondary Color</label>
                                           <input type="color" name="school_secondary_color" id="school_secondary_color"
                                                 class="w-full border border-gray-200 rounded-xl p-1.5 h-11 focus:outline-none focus:ring-2 focus:ring-red-400 focus:border-transparent transition cursor-pointer">
                                     </div>
@@ -111,9 +110,7 @@ $dev_name = '<p class="absolute bottom-0 left-0 right-0 text-center text-sm text
 
       </div>
       <script>
-
-
-            $("#configForm").off('submit').on('submit', function (e) {
+            $("#configForm").off('submit').on('submit', function(e) {
                   e.preventDefault();
 
                   let formData = new FormData(this);
@@ -125,10 +122,10 @@ $dev_name = '<p class="absolute bottom-0 left-0 right-0 text-center text-sm text
                         dataType: 'json',
                         processData: false,
                         contentType: false,
-                        beforeSend: function () {
+                        beforeSend: function() {
                               $('#configBtn').prop('disabled', true).html('<div class="animate-spin h-6 w-6 border-2 border-gray-300 border-t-transparent rounded-full mx-auto"></div>');
                         },
-                        success: function (res) {
+                        success: function(res) {
                               if (res.status == 'success') {
                                     showAlert('success', res.message);
                                     $('#configForm')[0].reset();
@@ -137,10 +134,11 @@ $dev_name = '<p class="absolute bottom-0 left-0 right-0 text-center text-sm text
                               } else {
                                     showAlert('error', res.message)
                               }
-                        }, error: function () {
+                        },
+                        error: function() {
                               showAlert('error', 'Failed to save configuration');
                         },
-                        complete: function () {
+                        complete: function() {
                               $('#configBtn').prop('disabled', false).html('Submit');
                         }
                   });

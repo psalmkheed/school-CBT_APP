@@ -7,7 +7,7 @@ $role = $_SESSION['role'];
 ?>
 <script>
       window.APP_URL = "<?= APP_URL ?>";
-      window.BASE_URL = "<?= $base_path ?>";
+      // 
 </script>
 <?php
 $stmt = $conn->prepare('SELECT * FROM school_config');

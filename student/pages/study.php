@@ -47,7 +47,7 @@ if (!empty($api_key)) {
     $system_prompt = "You are an AI academic advisor. The student '$firstName' is currently weak in the following subjects: $subjects_list. Generate a personalized 3-step study roadmap focusing sequentially on their weakest subject first, then the next. Return a JSON array of 3 objects, each representing a roadmap step. Each object MUST have: 'title' (string, e.g., 'Master Algebra'), 'description' (string, 1-2 short sentences of specific advice), 'subject' (string, identifying the target subject). Only return the JSON array.";
 
     $data = [
-        "model" => "llama-3.3-70b-versatile",
+        "model" => "openai/gpt-oss-120b",
         "messages" => [
             ["role" => "system", "content" => $system_prompt]
         ],

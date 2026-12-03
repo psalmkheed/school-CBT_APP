@@ -26,7 +26,7 @@ $secondary = $result->school_secondary;
 
       <!-- Mobile close button -->
       <div class="flex items-center justify-between p-3 md:hidden">
-            <span class="text-sm font-bold text-gray-400 uppercase tracking-wide">Menu</span>
+            <span class="text-sm font-bold text-gray-400 uppercase">Menu</span>
             <button
                   class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 hover:bg-gray-200 hover:text-gray-700 transition cursor-pointer"
                   id="sidebarCloseBtn">
@@ -103,12 +103,12 @@ $secondary = $result->school_secondary;
                                           <p class="text-sm">Classes</p>
                                     </li>
                                     <?php if (isset($_SESSION['active_term']) && $_SESSION['active_term'] === 'First Term'): ?>
-                                                                                                      <li class="li flex items-center gap-3 group rounded-xl px-4 py-3 transition-all duration-200 hover:bg-emerald-50/30 [&.active]:bg-emerald-50 [&.active]:text-emerald-700 [&.active]:font-bold [&.active]:shadow-sm"
-                                                                                                            id="promoteStudents" data-tippy-content="Batch Promote Students">
-                                                                                                            <i class="fas fa-exchange-alt text-2xl group-hover:text-emerald-500"></i>
-                                                                                                            <p class="text-sm">Promote Students</p>
-                                                                                                      </li>
-                                                                                                <?php endif; ?>
+                                          <li class="li flex items-center gap-3 group rounded-xl px-4 py-3 transition-all duration-200 hover:bg-emerald-50/30 [&.active]:bg-emerald-50 [&.active]:text-emerald-700 [&.active]:font-bold [&.active]:shadow-sm"
+                                                id="promoteStudents" data-tippy-content="Batch Promote Students">
+                                                <i class="fas fa-exchange-alt text-2xl group-hover:text-emerald-500"></i>
+                                                <p class="text-sm">Promote Students</p>
+                                          </li>
+                                    <?php endif; ?>
                                     <li class="li flex items-center gap-3 group rounded-xl px-4 py-3 transition-all duration-200 hover:bg-emerald-50/30 [&.active]:bg-emerald-50 [&.active]:text-emerald-700 [&.active]:font-bold [&.active]:shadow-sm"
                                           id="createExam" data-tippy-content="Manage Examinations">
                                           <i class="bx-book-open text-2xl group-hover:text-purple-500"></i>
@@ -241,6 +241,11 @@ $secondary = $result->school_secondary;
                                           <i class="bx-book-library text-2xl group-hover:text-amber-600"></i>
                                           <p class="text-sm">Physical Library</p>
                                     </li>
+                                    <li class="li flex items-center gap-3 group rounded-xl px-4 py-3 transition-all duration-200 hover:bg-emerald-50/30 [&.active]:bg-emerald-50 [&.active]:text-emerald-700 [&.active]:font-bold [&.active]:shadow-sm"
+                                          id="parentComplaints" data-tippy-content="Resolve Parent Issues">
+                                          <i class="bx bx-block text-2xl group-hover:text-red-500"></i>
+                                          <p class="text-sm">Parent Complaints</p>
+                                    </li>
                               </ul>
                         </li>
                         <?php if ($_SESSION['role'] == 'super'): ?>
@@ -287,14 +292,14 @@ $secondary = $result->school_secondary;
                         <?php endif ?>
                         <!-- Finance Group (Super Role Only) -->
                         <?php if ($_SESSION['role'] == 'super'): ?>
-                        <li class="sidebar-dropdown-wrapper !p-0">
-                              <div class="flex items-center justify-between gap-3 group rounded-xl px-4 py-3 transition-all duration-200 hover:bg-emerald-50/30 cursor-pointer sidebar-dropdown-btn"
-                                    data-target="financeMenu">
-                                    <div class="flex items-center gap-3">
-                                          <i
-                                                class="bx bx-dollar-circle text-2xl group-hover:text-transparent group-hover:bg-gradient-to-br from-green-600 to-emerald-500 bg-clip-text"></i>
-                                          <p class="text-sm">Finance</p>
-                                    </div>
+                              <li class="sidebar-dropdown-wrapper !p-0">
+                                    <div class="flex items-center justify-between gap-3 group rounded-xl px-4 py-3 transition-all duration-200 hover:bg-emerald-50/30 cursor-pointer sidebar-dropdown-btn"
+                                          data-target="financeMenu">
+                                          <div class="flex items-center gap-3">
+                                                <i
+                                                      class="bx bx-dollar-circle text-2xl group-hover:text-transparent group-hover:bg-gradient-to-br from-green-600 to-emerald-500 bg-clip-text"></i>
+                                                <p class="text-sm">Finance</p>
+                                          </div>
                                           <i
                                                 class="bx bx-chevron-right text-lg transition-transform duration-300 dropdown-arrow"></i>
                                     </div>
@@ -367,7 +372,7 @@ $secondary = $result->school_secondary;
                                                 class="w-8 h-8 rounded-lg bg-emerald-600 flex items-center justify-center text-white shadow-sm">
                                                 <i class="bx bx-clock-5 text-lg"></i>
                                           </div>
-                                          <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Portal
+                                          <span class="text-[10px] font-bold text-gray-400 uppercasest">Portal
                                                 Timeline</span>
                                     </div>
                                     <button type="button"
@@ -379,9 +384,9 @@ $secondary = $result->school_secondary;
                               </div>
 
                               <?php if (isset($_SESSION['active_session']) && !empty($_SESSION['active_session'])): ?>
-                                          <div class="space-y-1">
-                                                <h4 class="text-sm font-bold text-gray-800 tracking-tight">
-                                                      <?= $_SESSION['active_session'] ?>
+                                    <div class="space-y-1">
+                                          <h4 class="text-sm font-bold text-gray-800">
+                                                <?= $_SESSION['active_session'] ?>
                                           </h4>
                                           <div class="flex items-center gap-1.5">
                                                 <span
@@ -389,21 +394,21 @@ $secondary = $result->school_secondary;
                                                 <p class="text-[11px] font-bold text-emerald-700">
                                                       <?= $_SESSION['active_term'] ?>
                                                 </p>
-                                                </div>
-                                                </div>
-                                                <?php else: ?>
-                                                <div class="space-y-2">
+                                          </div>
+                                    </div>
+                              <?php else: ?>
+                                    <div class="space-y-2">
                                           <p class="text-[11px] font-medium text-red-500 italic leading-tight">No active
                                                 academic session found in the system.</p>
                                           <button onclick="document.getElementById('createSession').click()"
-                                                class="text-[10px] font-bold text-emerald-600 uppercase tracking-widest hover:text-emerald-700 transition flex items-center gap-1 cursor-pointer">
+                                                class="text-[10px] font-bold text-emerald-600 uppercasest hover:text-emerald-700 transition flex items-center gap-1 cursor-pointer">
                                                 Create New Session <i class="bx bx-right-arrow-alt"></i>
                                           </button>
                                     </div>
                               <?php endif; ?>
-                                          </div>
-                                          </div>
-                                          </div>
+                        </div>
+                  </div>
+            </div>
 
             <?php
             // Fetch available terms and sessions to populate scope modal
@@ -428,7 +433,7 @@ $secondary = $result->school_secondary;
                         </div>
                         <div class="p-6 space-y-5">
                               <div class="space-y-1.5">
-                                    <label class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Academic
+                                    <label class="text-[10px] font-bold text-gray-400 uppercasest">Academic
                                           Session</label>
                                     <select id="scopeSession"
                                           class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm font-semibold text-gray-700 focus:outline-none focus:ring-2 focus:ring-emerald-400">
@@ -437,9 +442,9 @@ $secondary = $result->school_secondary;
                                                 </option>
                                           <?php endforeach; ?>
                                     </select>
-                                    </div>
-                                    <div class="space-y-1.5">
-                                    <label class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Academic
+                              </div>
+                              <div class="space-y-1.5">
+                                    <label class="text-[10px] font-bold text-gray-400 uppercasest">Academic
                                           Term</label>
                                     <select id="scopeTerm"
                                           class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm font-semibold text-gray-700 focus:outline-none focus:ring-2 focus:ring-emerald-400">
@@ -447,7 +452,7 @@ $secondary = $result->school_secondary;
                                                 <option value="<?= $tt ?>" <?= (isset($_SESSION['active_term']) && $_SESSION['active_term'] === $tt) ? 'selected' : '' ?>><?= $tt ?></option>
                                           <?php endforeach; ?>
                                     </select>
-                                    </div>
+                              </div>
                               <button id="applyScopeBtn"
                                     class="cursor-pointer w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold text-sm shadow-md transition-all">
                                     Access Timeline
@@ -469,9 +474,9 @@ $secondary = $result->school_secondary;
       </style>
 
       <script>
-            $(document).ready(function () {
+            $(document).ready(function() {
                   // Scope Modal Logics
-                  $('#applyScopeBtn').on('click', function () {
+                  $('#applyScopeBtn').on('click', function() {
                         const s = $('#scopeSession').val();
                         const t = $('#scopeTerm').val();
                         const btn = $(this);
@@ -483,9 +488,12 @@ $secondary = $result->school_secondary;
                         $.ajax({
                               url: BASE_URL + 'auth/change_scope.php',
                               type: 'POST',
-                              data: { session: s, term: t },
+                              data: {
+                                    session: s,
+                                    term: t
+                              },
                               dataType: 'json',
-                              success: function (res) {
+                              success: function(res) {
                                     if (res.success) {
                                           window.showToast(res.message, 'success');
                                           setTimeout(() => window.location.reload(), 1000);
@@ -494,21 +502,21 @@ $secondary = $result->school_secondary;
                                           btn.html('Access Timeline').prop('disabled', false);
                                     }
                               },
-                              error: function () {
+                              error: function() {
                                     window.showToast('Network error', 'error');
                                     btn.html('Access Timeline').prop('disabled', false);
                               }
                         });
                   });
 
-                  $('.sidebar-dropdown-btn').on('click', function (e) {
+                  $('.sidebar-dropdown-btn').on('click', function(e) {
                         e.stopPropagation();
                         const targetId = $(this).data('target');
                         const $submenu = $('#' + targetId);
                         const $arrow = $(this).find('.dropdown-arrow');
 
                         // Close other submenus (Optional: comment out if you want multiple open)
-                        $('.sidebar-dropdown-btn').not(this).each(function () {
+                        $('.sidebar-dropdown-btn').not(this).each(function() {
                               const oId = $(this).data('target');
                               if ($('#' + oId).is(':visible')) {
                                     $('#' + oId).slideUp(200);

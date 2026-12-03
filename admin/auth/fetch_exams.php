@@ -1,6 +1,5 @@
 <?php
 require '../../connections/db.php';
-if (session_status() === PHP_SESSION_NONE) { session_start(); }
 
 $page = isset($_POST['page']) ? (int) $_POST['page'] : 1;
 $limit = 10;

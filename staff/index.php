@@ -16,8 +16,7 @@ if ($check_config->rowCount() < 1) {
       session_unset();
       session_destroy();
       header("Location: {$base}index.php");
-}
-;
+};
 // -------------------------------------------------------------//
 
 $stmt = $conn->prepare("
@@ -66,12 +65,12 @@ $count_exams = $conn->prepare("
         JOIN class c ON ta.class_id = c.id 
         WHERE ta.teacher_id = :tid
     )
-"); 
+");
 $count_exams->execute([
-    ':subject_teacher' => $_SESSION['first_name'] . ' ' . $_SESSION['surname'],
-    ':tid' => $user->id,
-    ':session' => $active_session,
-    ':term' => $active_term
+      ':subject_teacher' => $_SESSION['first_name'] . ' ' . $_SESSION['surname'],
+      ':tid' => $user->id,
+      ':session' => $active_session,
+      ':term' => $active_term
 ]);
 $total_exams = (int) $count_exams->fetchColumn();
 
@@ -93,10 +92,10 @@ $perf_stmt = $conn->prepare("
     LIMIT 10
 ");
 $perf_stmt->execute([
-    ':teacher' => $_SESSION['first_name'] . ' ' . $_SESSION['surname'],
-    ':tid' => $user->id,
-    ':session' => $active_session,
-    ':term' => $active_term
+      ':teacher' => $_SESSION['first_name'] . ' ' . $_SESSION['surname'],
+      ':tid' => $user->id,
+      ':session' => $active_session,
+      ':term' => $active_term
 ]);
 $performance_data = $perf_stmt->fetchAll(PDO::FETCH_OBJ);
 
@@ -145,7 +144,7 @@ foreach ($performance_data as $p) {
                   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-6">
 
                         <!-- Students Card -->
-                        <div data-url="<?= $base ?>staff/pages/students.php" 
+                        <div data-url="<?= $base ?>staff/pages/students.php"
                               class="ajax-card bg-white rounded-2xl border border-gray-100 shadow-sm p-5 flex items-center gap-4 group hover:shadow-md transition-all duration-300 hover:-translate-y-0.5 cursor-pointer">
                               <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-orange-400 to-orange-600 flex items-center justify-center shadow-lg shadow-orange-200 flex-shrink-0">
                                     <i class="bx-group text-2xl text-white"></i>
@@ -159,7 +158,7 @@ foreach ($performance_data as $p) {
                         </div>
 
                         <!-- Exams Card -->
-                        <div data-url="<?= $base ?>staff/pages/exams.php" 
+                        <div data-url="<?= $base ?>staff/pages/exams.php"
                               class="ajax-card bg-white rounded-2xl border border-gray-100 shadow-sm p-5 flex items-center gap-4 group hover:shadow-md transition-all duration-300 hover:-translate-y-0.5 cursor-pointer">
                               <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center shadow-lg shadow-blue-200 flex-shrink-0">
                                     <i class="bx-book-open text-2xl text-white"></i>
@@ -173,7 +172,7 @@ foreach ($performance_data as $p) {
                         </div>
 
                         <!-- Messages Card -->
-                        <div id="notification_toggler" 
+                        <div id="notification_toggler"
                               class="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 flex items-center gap-4 group hover:shadow-md transition-all duration-300 hover:-translate-y-0.5 cursor-pointer">
                               <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center shadow-lg shadow-purple-200 flex-shrink-0">
                                     <i class="bx-envelope text-2xl text-white"></i>
@@ -216,16 +215,16 @@ foreach ($performance_data as $p) {
 
                         <div class="ajax-card bg-white rounded-2xl border border-gray-100 shadow-sm p-5 flex items-center gap-4 group hover:shadow-md transition-all duration-300 hover:-translate-y-0.5 cursor-pointer"
                               data-url="<?= $base ?>staff/pages/study_materials.php?tab=All">
-      <div
-            class="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-400 to-indigo-600 flex items-center justify-center shadow-lg shadow-indigo-200 flex-shrink-0">
-            <i class="bx bx-book-content text-2xl text-white"></i>
-      </div>
-      <div>
-            <h3 class="text-base font-semibold text-gray-800 group-hover:text-indigo-600 transition">Study Materials
-            </h3>
-            <p class="text-xs text-gray-400 mt-0.5">Upload notes and resources for students</p>
-      </div>
-</div>
+                              <div
+                                    class="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-400 to-indigo-600 flex items-center justify-center shadow-lg shadow-indigo-200 flex-shrink-0">
+                                    <i class="bx bx-book-content text-2xl text-white"></i>
+                              </div>
+                              <div>
+                                    <h3 class="text-base font-semibold text-gray-800 group-hover:text-indigo-600 transition">Study Materials
+                                    </h3>
+                                    <p class="text-xs text-gray-400 mt-0.5">Upload notes and resources for students</p>
+                              </div>
+                        </div>
                   </div>
 
                   <!-- Quick Actions Row -->
@@ -253,7 +252,7 @@ foreach ($performance_data as $p) {
                                     </div>
                                     <span class="text-xs font-semibold text-gray-600">Results</span>
                               </button>
-                               <button onclick="$('#staffStudyUpload').click()"
+                              <button onclick="$('#staffStudyUpload').click()"
                                     class="bg-white border border-gray-100 rounded-xl p-4 flex flex-col items-center gap-2 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 cursor-pointer group">
                                     <div class="w-10 h-10 rounded-xl bg-emerald-50 flex items-center justify-center group-hover:bg-emerald-100 transition">
                                           <i class="bx bx-book-content text-lg text-emerald-600"></i>
@@ -309,10 +308,24 @@ foreach ($performance_data as $p) {
                                                       options: {
                                                             responsive: true,
                                                             maintainAspectRatio: false,
-                                                            plugins: { legend: { display: false } },
+                                                            plugins: {
+                                                                  legend: {
+                                                                        display: false
+                                                                  }
+                                                            },
                                                             scales: {
-                                                                  y: { beginAtZero: true, max: 100, grid: { color: 'rgba(0,0,0,0.03)' } },
-                                                                  x: { grid: { display: false } }
+                                                                  y: {
+                                                                        beginAtZero: true,
+                                                                        max: 100,
+                                                                        grid: {
+                                                                              color: 'rgba(0,0,0,0.03)'
+                                                                        }
+                                                                  },
+                                                                  x: {
+                                                                        grid: {
+                                                                              display: false
+                                                                        }
+                                                                  }
                                                             }
                                                       }
                                                 });
@@ -331,20 +344,20 @@ foreach ($performance_data as $p) {
                                           <h4 class="text-sm font-semibold text-gray-800">Recent Messages</h4>
                                     </div>
                                     <?php if ($unread_messages > 0): ?>
-                                                                        <span class="text-xs bg-red-100 text-red-600 font-bold px-2 py-0.5 rounded-full"><?= $unread_messages ?>
-                                                                        unread</span>
-                                                                  <?php else: ?>
-                                                                  <span class="text-xs text-gray-400"><?= count($results) ?> messages</span>
-                                                                  <?php endif ?>
-                                                                  </div>
-                                                                  <?php if (count($results) > 0): ?>
-                                                                  <div class="space-y-3 max-h-64 overflow-y-auto">
-                                                                        <?php foreach (array_slice($results, 0, 5) as $msg): ?>
-                                                                        <div class="flex items-start gap-3 p-3 rounded-xl bg-gray-50 hover:bg-gray-100 transition">
-                                                                              <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0 mt-0.5">
-                                                                                    <i class="bx-envelope text-green-600 text-sm"></i>
-                                                                              </div>
-                                                                              <div class="min-w-0">
+                                          <span class="text-xs bg-red-100 text-red-600 font-bold px-2 py-0.5 rounded-full"><?= $unread_messages ?>
+                                                unread</span>
+                                    <?php else: ?>
+                                          <span class="text-xs text-gray-400"><?= count($results) ?> messages</span>
+                                    <?php endif ?>
+                              </div>
+                              <?php if (count($results) > 0): ?>
+                                    <div class="space-y-3 max-h-64 overflow-y-auto">
+                                          <?php foreach (array_slice($results, 0, 5) as $msg): ?>
+                                                <div class="flex items-start gap-3 p-3 rounded-xl bg-gray-50 hover:bg-gray-100 transition">
+                                                      <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                                            <i class="bx-envelope text-green-600 text-sm"></i>
+                                                      </div>
+                                                      <div class="min-w-0">
                                                             <p class="text-sm font-semibold text-gray-700 truncate">
                                                                   <?= htmlspecialchars($msg->subject ?? 'No Subject') ?>
                                                             </p>
@@ -352,18 +365,18 @@ foreach ($performance_data as $p) {
                                                                   <?= htmlspecialchars($msg->username ?? '') ?> <?php if (!empty($msg->created_at)): ?> •
                                                                         <?= date('M j', strtotime($msg->created_at)) ?> <?php endif ?>
                                                             </p>
-                                                            </div>
-                                                            </div>
-                                                            <?php endforeach ?>
-                                                            </div>
-                                                            <?php else: ?>
-                                                            <div class="text-center py-8">
-                                                                  <div class="w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center mx-auto mb-3">
-                                                                        <i class="bx-envelope text-gray-400 text-xl"></i>
-                                                                  </div>
-                                                                  <p class="text-sm text-gray-400">No messages yet</p>
-                                                            </div>
-                                                            <?php endif ?>
+                                                      </div>
+                                                </div>
+                                          <?php endforeach ?>
+                                    </div>
+                              <?php else: ?>
+                                    <div class="text-center py-8">
+                                          <div class="w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center mx-auto mb-3">
+                                                <i class="bx-envelope text-gray-400 text-xl"></i>
+                                          </div>
+                                          <p class="text-sm text-gray-400">No messages yet</p>
+                                    </div>
+                              <?php endif ?>
                         </div>
                   </div>
 
@@ -373,62 +386,62 @@ foreach ($performance_data as $p) {
 
 <?php require '../components/notification.php'; ?>
 <?php require '../components/support_modal.php'; ?>
-<?php require '../components/footer.php';?>
+<?php require '../components/footer.php'; ?>
 
 <!-- greetings Modal -->
 <?php if (isset($_SESSION['show_welcome']) && $_SESSION['show_welcome'] === true): ?>
-<div class="w-full h-screen bg-black/90 flex items-center justify-center fixed top-0 left-0 z-[99999] backdrop-blur-md"
-      id="greetingsModal">
-      <!-- msg container -->
-      <div class="relative rounded-2xl bg-white p-6 shadow-md border-gray-200/80 w-[450px] max-w-[95%] backdrop-blur-sm fade-in-bottom" id="greetingMsgContainer">
-            <!-- close button -->
-             <button type="button" class="bg-red-500 hover:bg-red-600 transition cursor-pointer flex items-center justify-center rounded-full p-1.5 hover:shadow-md top-4 right-4 absolute" onclick="document.getElementById('greetingsModal').classList.add('hidden')">
+      <div class="w-full h-screen bg-black/50 flex items-center justify-center fixed top-0 left-0 z-[99999] backdrop-blur-md"
+            id="greetingsModal">
+            <!-- msg container -->
+            <div class="relative rounded-2xl bg-white p-6 shadow-md border-gray-200/80 w-[450px] max-w-[95%] backdrop-blur-sm fade-in-bottom" id="greetingMsgContainer">
+                  <!-- close button -->
+                  <button type="button" class="bg-red-500 hover:bg-red-600 transition cursor-pointer flex items-center justify-center rounded-full p-1.5 hover:shadow-md top-4 right-4 absolute" onclick="document.getElementById('greetingsModal').classList.add('hidden')">
                         <i class="bx-x text-2xl text-white"></i>
                   </button>
-            <!-- msg box -->
-            <div class="flex flex-col gap-4">
-                  <div class="flex flex-col items-center gap-2">
-                        <div class="w-16 h-16 rounded-full bg-sky-100 flex items-center justify-center mb-2">
-                              <i class="bx-briefcase text-4xl text-sky-600"></i>
+                  <!-- msg box -->
+                  <div class="flex flex-col gap-4">
+                        <div class="flex flex-col items-center gap-2">
+                              <div class="w-16 h-16 rounded-full bg-sky-100 flex items-center justify-center mb-2">
+                                    <i class="bx-briefcase text-4xl text-sky-600"></i>
+                              </div>
+                              <h3 class="text-2xl font-semibold text-gray-800 text-center">Hello, Educator! 🎓</h3>
+                              <p class="text-sm font-semibold text-gray-400 uppercase tracking-widest"><?= strtoupper(explode(' ', $result->school_name ?? 'School')[0]) ?> Staff Portal</p>
                         </div>
-                        <h3 class="text-2xl font-semibold text-gray-800 text-center">Hello, Educator! 🎓</h3>
-                        <p class="text-sm font-semibold text-gray-400 uppercase tracking-widest"><?= strtoupper(explode(' ', $result->school_name ?? 'School')[0])?> Staff Portal</p>
-                  </div>
-                  
-                  <p class="text-lg text-gray-500 text-center leading-relaxed">
-                        Welcome back, <span class="text-sky-600 font-bold"><?= ucfirst($_SESSION['first_name']) ?></span>. <br>
-                        Ready to manage your classroom and exams for today?
-                  </p>
 
-                  <div class="grid grid-cols-2 gap-3">
-                        <div class="bg-sky-50/50 p-3 rounded-xl border border-sky-100 flex flex-col items-center gap-1 cursor-pointer hover:bg-sky-100 transition-all"
-                              onclick="document.getElementById('greetingsModal').classList.add('hidden'); $('#sideStaffExams').click();">
-                              <i class="bx-pencil text-green-600 text-xl"></i>
-                              <span class="text-xs font-bold text-gray-700">Set Exams</span>
-                        </div>
-                        <div class="bg-blue-50/50 p-3 rounded-xl border border-blue-100 flex flex-col items-center gap-1">
-                              <i class="bx-group text-blue-600 text-xl"></i>
-                              <span class="text-xs font-bold text-gray-700">Students</span>
-                        </div>
-                        <div class="bg-orange-50/50 p-3 rounded-xl border border-orange-100 flex flex-col items-center gap-1">
-                              <i class="bx-news text-orange-600 text-xl"></i>
-                              <span class="text-xs font-bold text-gray-700">Broadcast</span>
-                        </div>
-                        <div class="bg-purple-50/50 p-3 rounded-xl border border-purple-100 flex flex-col items-center gap-1">
-                              <i class="bx-cog text-purple-600 text-xl"></i>
-                              <span class="text-xs font-bold text-gray-700">Settings</span>
-                        </div>
-                  </div>
+                        <p class="text-lg text-gray-500 text-center leading-relaxed">
+                              Welcome back, <span class="text-sky-600 font-bold"><?= ucfirst($_SESSION['first_name']) ?></span>. <br>
+                              Ready to manage your classroom and exams for today?
+                        </p>
 
-                  <button type="button" 
-                        class="w-full bg-sky-600 text-white font-bold py-3 rounded-xl shadow-lg hover:bg-sky-700 hover:shadow-sky-200 transition-all cursor-pointer"
-                        onclick="enterAppMode(); document.getElementById('greetingsModal').classList.add('hidden')">
-                        Enter Dashboard
-                  </button>
-                  
-                  <p class="text-[11px] text-gray-400 text-center italic">Manage your tools and stay updated with school broadcasts!</p>
+                        <div class="grid grid-cols-2 gap-3">
+                              <div class="bg-sky-50/50 p-3 rounded-xl border border-sky-100 flex flex-col items-center gap-1 cursor-pointer hover:bg-sky-100 transition-all"
+                                    onclick="document.getElementById('greetingsModal').classList.add('hidden'); $('#sideStaffExams').click();">
+                                    <i class="bx-pencil text-green-600 text-xl"></i>
+                                    <span class="text-xs font-bold text-gray-700">Set Exams</span>
+                              </div>
+                              <div class="bg-blue-50/50 p-3 rounded-xl border border-blue-100 flex flex-col items-center gap-1">
+                                    <i class="bx-group text-blue-600 text-xl"></i>
+                                    <span class="text-xs font-bold text-gray-700">Students</span>
+                              </div>
+                              <div class="bg-orange-50/50 p-3 rounded-xl border border-orange-100 flex flex-col items-center gap-1">
+                                    <i class="bx-news text-orange-600 text-xl"></i>
+                                    <span class="text-xs font-bold text-gray-700">Broadcast</span>
+                              </div>
+                              <div class="bg-purple-50/50 p-3 rounded-xl border border-purple-100 flex flex-col items-center gap-1">
+                                    <i class="bx-cog text-purple-600 text-xl"></i>
+                                    <span class="text-xs font-bold text-gray-700">Settings</span>
+                              </div>
+                        </div>
+
+                        <button type="button"
+                              class="w-full bg-sky-600 text-white font-bold py-3 rounded-xl shadow-lg hover:bg-sky-700 hover:shadow-sky-200 transition-all cursor-pointer"
+                              onclick="enterAppMode(); document.getElementById('greetingsModal').classList.add('hidden')">
+                              Enter Dashboard
+                        </button>
+
+                        <p class="text-[11px] text-gray-400 text-center italic">Manage your tools and stay updated with school broadcasts!</p>
+                  </div>
             </div>
       </div>
-</div>
-<?php unset($_SESSION['show_welcome']); ?>
+      <?php unset($_SESSION['show_welcome']); ?>
 <?php endif; ?>

@@ -1,8 +1,11 @@
 <?php
-// ⚠️ db.php MUST be required first — it calls session_start()
-// session_start() must run before ANY output or headers
 require '../connections/db.php';
 header('Content-Type: application/json');
+
+$response = [
+    "status" => "error",
+    "message" => ""
+];
 
 if(isset($_SESSION['user_id'])) {
     $response["status"] = "success";
@@ -10,11 +13,6 @@ if(isset($_SESSION['user_id'])) {
     echo json_encode($response);
     exit;
 }
-
-$response = [
-    "status" => "error",
-    "message" => ""
-];
 
 $user_id = trim($_POST['user_id'] ?? '');
 $password = trim($_POST['password'] ?? '');

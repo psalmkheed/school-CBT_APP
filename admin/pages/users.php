@@ -20,11 +20,11 @@ $student_classes = $class_stmt->fetchAll(PDO::FETCH_OBJ);
                         <i class="bx bx-arrow-left-stroke text-4xl"></i>
                   </button>
                   <div class="flex items-center gap-4">
-                        <div class="p-3.5 rounded-2xl bg-emerald-50 text-emerald-600 shadow-sm border border-emerald-100 shrink-0">
-                              <i class="bx bx-group text-3xl"></i>
+                        <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center">
+                              <i class="bx-group text-green-600"></i>
                         </div>
                         <div>
-                              <h3 class="text-2xl font-semibold text-gray-800 tracking-tight">
+                              <h3 class="text-xl font-bold text-gray-800">
                                     Users Record
                               </h3>
                               <p class="text-sm text-gray-400 font-medium">Manage all student and staff accounts</p>
@@ -53,16 +53,16 @@ $student_classes = $class_stmt->fetchAll(PDO::FETCH_OBJ);
       <div class="flex flex-col md:flex-row items-center justify-end gap-4 mb-8">
             <div class="relative md:w-72 group">
                   <i class="bx bx-search absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-emerald-500 transition-colors"></i>
-                  <input type="text" id="userRecordSearch" 
-                        class="w-full pl-11 pr-4 py-2.5 bg-gray-100/50 border border-gray-100 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:bg-white transition-all"
+                  <input type="text" id="userRecordSearch"
+                        class="w-full pl-11 pr-4 py-2.5 bg-gray-100/50 border border-gray-300 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:bg-white transition-all"
                         placeholder="Search by name, ID or class...">
             </div>
 
             <!-- Class Filter (only for students) -->
             <div class="relative md:w-56 group" id="classFilterWrapper">
                   <i class="bx bx-filter absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-sky-500 transition-colors"></i>
-                  <select id="studentClassFilter" 
-                        class="w-full pl-11 pr-4 py-2.5 bg-gray-100/50 border border-gray-100 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-sky-400 focus:bg-white transition-all appearance-none cursor-pointer font-semibold text-gray-600">
+                  <select id="studentClassFilter"
+                        class="w-full pl-11 pr-4 py-2.5 bg-gray-100/50 border border-gray-300 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-sky-400 focus:bg-white transition-all appearance-none cursor-pointer font-semibold text-gray-600">
                         <option value="">All Classes</option>
                         <?php foreach ($student_classes as $cls): ?>
                               <option value="<?= htmlspecialchars($cls->class) ?>"><?= htmlspecialchars($cls->class) ?></option>
@@ -93,18 +93,18 @@ $student_classes = $class_stmt->fetchAll(PDO::FETCH_OBJ);
 </div>
 
 <script>
-      $(document).ready(function () {
+      $(document).ready(function() {
             // Function to load students
             function loadStudents(page = 1) {
                   const selectedClass = $("#studentClassFilter").val();
                   $.ajax({
                         url: 'auth/fetch_students.php',
                         method: 'POST',
-                        data: { 
+                        data: {
                               page: page,
                               class: selectedClass
                         },
-                        success: function (data) {
+                        success: function(data) {
                               $("#userTableBody").html(data);
                               registerStudentHandlers();
                               if (typeof initTooltips === 'function') initTooltips();
@@ -124,12 +124,14 @@ $student_classes = $class_stmt->fetchAll(PDO::FETCH_OBJ);
                         </tr>
                   `;
                   $("#userTableHead").html(staffHead);
-                  
+
                   $.ajax({
                         url: 'auth/fetch_staff.php',
                         method: 'POST',
-                        data: { page: page },
-                        success: function (data) {
+                        data: {
+                              page: page
+                        },
+                        success: function(data) {
                               $("#userTableBody").html(data);
                               registerStaffHandlers();
                               if (typeof initTooltips === 'function') initTooltips();
@@ -144,14 +146,14 @@ $student_classes = $class_stmt->fetchAll(PDO::FETCH_OBJ);
             registerResetHandler();
 
             function initTooltips() {
-                if (window.tippy) {
-                   tippy('[data-tippy-content]', {
-                        allowHTML: true,
-                        animation: 'shift-away',
-                        arrow: true,
-                        theme: 'material'
-                    });
-                }
+                  if (window.tippy) {
+                        tippy('[data-tippy-content]', {
+                              allowHTML: true,
+                              animation: 'shift-away',
+                              arrow: true,
+                              theme: 'material'
+                        });
+                  }
             }
 
             // Toggle Buttons
@@ -209,51 +211,54 @@ $student_classes = $class_stmt->fetchAll(PDO::FETCH_OBJ);
             window.initTooltips = initTooltips;
 
             function registerResetHandler() {
-                $(document).off('click', '.reset-btn').on('click', '.reset-btn', function() {
-                    const id = $(this).data('id');
-                    const name = $(this).data('name');
-                    
-                    Swal.fire({
-                        title: 'Reset Password',
-                        text: `Enter new password for ${name}`,
-                        input: 'password',
-                        inputAttributes: {
-                            autocapitalize: 'off',
-                            autocorrect: 'off'
-                        },
-                        showCancelButton: true,
-                        confirmButtonText: 'Reset Password',
-                        confirmButtonColor: '#10b981',
-                        showLoaderOnConfirm: true,
-                        preConfirm: (password) => {
-                            if (!password || password.length < 4) {
-                                Swal.showValidationMessage('Password must be at least 4 characters');
-                                return false;
-                            }
-                            return $.post('auth/reset_password.php', { id: id, password: password })
-                                .then(response => {
-                                    if (!response.success) {
-                                        Swal.showValidationMessage(response.message || 'Failed to reset password');
-                                        return false;
+                  $(document).off('click', '.reset-btn').on('click', '.reset-btn', function() {
+                        const id = $(this).data('id');
+                        const name = $(this).data('name');
+
+                        Swal.fire({
+                              title: 'Reset Password',
+                              text: `Enter new password for ${name}`,
+                              input: 'password',
+                              inputAttributes: {
+                                    autocapitalize: 'off',
+                                    autocorrect: 'off'
+                              },
+                              showCancelButton: true,
+                              confirmButtonText: 'Reset Password',
+                              confirmButtonColor: '#10b981',
+                              showLoaderOnConfirm: true,
+                              preConfirm: (password) => {
+                                    if (!password || password.length < 4) {
+                                          Swal.showValidationMessage('Password must be at least 4 characters');
+                                          return false;
                                     }
-                                    return response;
-                                }, error => {
-                                    Swal.showValidationMessage('Request failed. Please try again.');
-                                });
-                        },
-                        allowOutsideClick: () => !Swal.isLoading()
-                    }).then((result) => {
-                        if (result.isConfirmed) {
-                            Swal.fire({
-                                icon: 'success',
-                                title: 'Success',
-                                text: 'Password has been reset successfully.',
-                                timer: 2000,
-                                showConfirmButton: false
-                            });
-                        }
-                    });
-                });
+                                    return $.post('auth/reset_password.php', {
+                                                id: id,
+                                                password: password
+                                          })
+                                          .then(response => {
+                                                if (!response.success) {
+                                                      Swal.showValidationMessage(response.message || 'Failed to reset password');
+                                                      return false;
+                                                }
+                                                return response;
+                                          }, error => {
+                                                Swal.showValidationMessage('Request failed. Please try again.');
+                                          });
+                              },
+                              allowOutsideClick: () => !Swal.isLoading()
+                        }).then((result) => {
+                              if (result.isConfirmed) {
+                                    Swal.fire({
+                                          icon: 'success',
+                                          title: 'Success',
+                                          text: 'Password has been reset successfully.',
+                                          timer: 2000,
+                                          showConfirmButton: false
+                                    });
+                              }
+                        });
+                  });
             }
       });
 </script>
@@ -264,7 +269,7 @@ $student_classes = $class_stmt->fetchAll(PDO::FETCH_OBJ);
 
 <script>
       function registerStudentHandlers() {
-            $(document).off('click', '#userTableBody .delete-btn').on('click', '#userTableBody .delete-btn', function (e) {
+            $(document).off('click', '#userTableBody .delete-btn').on('click', '#userTableBody .delete-btn', function(e) {
                   e.preventDefault();
                   const btn = $(this);
                   const userId = btn.data('id');
@@ -284,24 +289,38 @@ $student_classes = $class_stmt->fetchAll(PDO::FETCH_OBJ);
                               url: 'auth/delete.php',
                               type: 'POST',
                               dataType: 'json',
-                              data: { del_id: userId },
-                              beforeSend: function () {
+                              data: {
+                                    del_id: userId
+                              },
+                              beforeSend: function() {
                                     btn.prop('disabled', true).text('Deleting...');
                               },
-                              success: function (res) {
+                              success: function(res) {
                                     if (res.success) {
-                                          btn.closest('tr').fadeOut(300, function () { $(this).remove(); });
-                                          Swal.fire({ icon: 'success', title: 'Deleted!', text: 'Student record deleted.', timer: 1500, showConfirmButton: false });
+                                          btn.closest('tr').fadeOut(300, function() {
+                                                $(this).remove();
+                                          });
+                                          Swal.fire({
+                                                icon: 'success',
+                                                title: 'Deleted!',
+                                                text: 'Student record deleted.',
+                                                timer: 1500,
+                                                showConfirmButton: false
+                                          });
                                     } else {
                                           btn.prop('disabled', false).text('Delete');
-                                          Swal.fire({ icon: 'error', title: 'Failed', text: res.message || 'Delete failed' });
+                                          Swal.fire({
+                                                icon: 'error',
+                                                title: 'Failed',
+                                                text: res.message || 'Delete failed'
+                                          });
                                     }
                               }
                         });
                   });
             });
 
-            $(document).off('click', '#userTableBody .edit-btn').on('click', '#userTableBody .edit-btn', function () {
+            $(document).off('click', '#userTableBody .edit-btn').on('click', '#userTableBody .edit-btn', function() {
                   const btn = $(this);
                   const userId = btn.data('id');
                   const row = btn.closest('tr');
@@ -310,9 +329,14 @@ $student_classes = $class_stmt->fetchAll(PDO::FETCH_OBJ);
                         url: 'auth/get_user.php',
                         type: 'POST',
                         dataType: 'json',
-                        data: { id: userId },
-                        success: function (res) {
-                              if (!res.success) { Swal.fire('Error', 'Unable to fetch data', 'error'); return; }
+                        data: {
+                              id: userId
+                        },
+                        success: function(res) {
+                              if (!res.success) {
+                                    Swal.fire('Error', 'Unable to fetch data', 'error');
+                                    return;
+                              }
                               Swal.fire({
                                     title: 'Edit Student',
                                     html: `
@@ -329,16 +353,16 @@ $student_classes = $class_stmt->fetchAll(PDO::FETCH_OBJ);
                                                 </div>
                                            </div>
                                      `,
-                                     confirmButtonColor: '#10b981',
+                                    confirmButtonColor: '#10b981',
                                     showCancelButton: true,
                                     confirmButtonText: 'Save',
                                     preConfirm: () => {
-                                          return { 
-                                              id: userId, 
-                                              first_name: $('#swal_first').val(), 
-                                              surname: $('#swal_last').val(), 
-                                              class: $('#swal_class').val(),
-                                              status: $('#swal_status').val()
+                                          return {
+                                                id: userId,
+                                                first_name: $('#swal_first').val(),
+                                                surname: $('#swal_last').val(),
+                                                class: $('#swal_class').val(),
+                                                status: $('#swal_status').val()
                                           };
                                     }
                               }).then((result) => {
@@ -348,24 +372,33 @@ $student_classes = $class_stmt->fetchAll(PDO::FETCH_OBJ);
                                           type: 'POST',
                                           dataType: 'json',
                                           data: result.value,
-                                          success: function (update) {
-                                                if (!update.success) { Swal.fire('Failed', update.message, 'error'); return; }
+                                          success: function(update) {
+                                                if (!update.success) {
+                                                      Swal.fire('Failed', update.message, 'error');
+                                                      return;
+                                                }
                                                 row.find('.student-fullname').text(result.value.first_name + ' ' + result.value.surname);
                                                 row.find('.student-class').text(result.value.class);
-                                                
+
                                                 // Update status badge
-                                                const statusHtml = result.value.status == 1 
-                                                     ? `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold bg-green-50 text-green-700 border border-green-100">
+                                                const statusHtml = result.value.status == 1 ?
+                                                      `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold bg-green-50 text-green-700 border border-green-100">
                                                             <span class="w-1.5 h-1.5 rounded-full bg-green-600 animate-pulse"></span>
                                                             Active
-                                                        </span>`
-                                                     : `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold bg-red-50 text-red-700 border border-red-100">
+                                                        </span>` :
+                                                      `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold bg-red-50 text-red-700 border border-red-100">
                                                             <span class="w-1.5 h-1.5 rounded-full bg-red-600"></span>
                                                             Inactive
                                                         </span>`;
-                                                 row.find('.user-status-cell').html(statusHtml);
+                                                row.find('.user-status-cell').html(statusHtml);
 
-                                                Swal.fire({ icon: 'success', title: 'Updated', text: 'Student record updated', timer: 1300, showConfirmButton: false });
+                                                Swal.fire({
+                                                      icon: 'success',
+                                                      title: 'Updated',
+                                                      text: 'Student record updated',
+                                                      timer: 1300,
+                                                      showConfirmButton: false
+                                                });
                                           }
                                     });
                               });
@@ -375,7 +408,7 @@ $student_classes = $class_stmt->fetchAll(PDO::FETCH_OBJ);
       }
 
       function registerStaffHandlers() {
-            $(document).off('click', '#userTableBody .delete-btn').on('click', '#userTableBody .delete-btn', function (e) {
+            $(document).off('click', '#userTableBody .delete-btn').on('click', '#userTableBody .delete-btn', function(e) {
                   e.preventDefault();
                   const btn = $(this);
                   const userId = btn.data('id');
@@ -395,24 +428,38 @@ $student_classes = $class_stmt->fetchAll(PDO::FETCH_OBJ);
                               url: 'auth/delete.php',
                               type: 'POST',
                               dataType: 'json',
-                              data: { del_id: userId },
-                              beforeSend: function () {
+                              data: {
+                                    del_id: userId
+                              },
+                              beforeSend: function() {
                                     btn.prop('disabled', true).text('Deleting...');
                               },
-                              success: function (res) {
+                              success: function(res) {
                                     if (res.success) {
-                                          btn.closest('tr').fadeOut(300, function () { $(this).remove(); });
-                                          Swal.fire({ icon: 'success', title: 'Deleted!', text: 'Staff record deleted.', timer: 1500, showConfirmButton: false });
+                                          btn.closest('tr').fadeOut(300, function() {
+                                                $(this).remove();
+                                          });
+                                          Swal.fire({
+                                                icon: 'success',
+                                                title: 'Deleted!',
+                                                text: 'Staff record deleted.',
+                                                timer: 1500,
+                                                showConfirmButton: false
+                                          });
                                     } else {
                                           btn.prop('disabled', false).text('Delete');
-                                          Swal.fire({ icon: 'error', title: 'Failed', text: res.message || 'Delete failed' });
+                                          Swal.fire({
+                                                icon: 'error',
+                                                title: 'Failed',
+                                                text: res.message || 'Delete failed'
+                                          });
                                     }
                               }
                         });
                   });
             });
 
-            $(document).off('click', '#userTableBody .edit-btn').on('click', '#userTableBody .edit-btn', function () {
+            $(document).off('click', '#userTableBody .edit-btn').on('click', '#userTableBody .edit-btn', function() {
                   const btn = $(this);
                   const userId = btn.data('id');
                   const row = btn.closest('tr');
@@ -421,12 +468,17 @@ $student_classes = $class_stmt->fetchAll(PDO::FETCH_OBJ);
                         url: 'auth/get_staff.php',
                         type: 'POST',
                         dataType: 'json',
-                        data: { id: userId },
-                        success: function (res) {
-                              if (!res.success) { Swal.fire('Error', 'Unable to fetch data', 'error'); return; }
+                        data: {
+                              id: userId
+                        },
+                        success: function(res) {
+                              if (!res.success) {
+                                    Swal.fire('Error', 'Unable to fetch data', 'error');
+                                    return;
+                              }
 
                               let assignmentsHtml = '<div class="mt-4 text-left"><p class="text-[10px] font-semibold text-gray-400 uppercase mb-3 text-center tracking-widest">Subject & Class Assignments</p><div class="flex flex-col gap-3 max-h-72 overflow-y-auto p-1 custom-scrollbar">';
-                              
+
                               res.all_subjects.forEach(sub => {
                                     assignmentsHtml += `
                                     <div class="p-3 bg-gray-50/50 rounded-2xl border border-gray-100/80">
@@ -435,7 +487,7 @@ $student_classes = $class_stmt->fetchAll(PDO::FETCH_OBJ);
                                                 <span class="text-[9px] font-medium text-gray-400 italic">Select classes for this subject</span>
                                           </div>
                                           <div class="flex flex-wrap gap-1.5" id="subject_${sub.id}_classes">`;
-                                    
+
                                     res.all_classes.forEach(cls => {
                                           const isAssigned = res.assignments[sub.id] && (res.assignments[sub.id].includes(cls.id.toString()) || res.assignments[sub.id].includes(parseInt(cls.id)));
                                           const activeClass = isAssigned ? 'bg-orange-500 text-white border-orange-500 shadow-md shadow-orange-100 scale-105' : 'bg-white text-gray-400 border-gray-100 hover:border-orange-200 hover:text-orange-500';
@@ -493,12 +545,12 @@ $student_classes = $class_stmt->fetchAll(PDO::FETCH_OBJ);
                                                 if (!assignments[subId]) assignments[subId] = [];
                                                 assignments[subId].push(clsId);
                                           });
-                                          return { 
-                                              id: userId, 
-                                              first_name: $('#swal_first').val(), 
-                                              surname: $('#swal_last').val(),
-                                              status: $('#swal_status').val(),
-                                              assignments: assignments
+                                          return {
+                                                id: userId,
+                                                first_name: $('#swal_first').val(),
+                                                surname: $('#swal_last').val(),
+                                                status: $('#swal_status').val(),
+                                                assignments: assignments
                                           };
                                     }
                               }).then((result) => {
@@ -508,23 +560,32 @@ $student_classes = $class_stmt->fetchAll(PDO::FETCH_OBJ);
                                           type: 'POST',
                                           dataType: 'json',
                                           data: result.value,
-                                          success: function (update) {
-                                                if (!update.success) { Swal.fire('Failed', update.message, 'error'); return; }
+                                          success: function(update) {
+                                                if (!update.success) {
+                                                      Swal.fire('Failed', update.message, 'error');
+                                                      return;
+                                                }
                                                 row.find('.staff-fullname').text(result.value.first_name + ' ' + result.value.surname);
-                                                
+
                                                 // Update status badge
-                                                const statusHtml = result.value.status == 1 
-                                                     ? `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold bg-green-50 text-green-700 border border-green-100">
+                                                const statusHtml = result.value.status == 1 ?
+                                                      `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold bg-green-50 text-green-700 border border-green-100">
                                                             <span class="w-1.5 h-1.5 rounded-full bg-green-600 animate-pulse"></span>
                                                             Active
-                                                        </span>`
-                                                     : `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold bg-red-50 text-red-700 border border-red-100">
+                                                        </span>` :
+                                                      `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold bg-red-50 text-red-700 border border-red-100">
                                                             <span class="w-1.5 h-1.5 rounded-full bg-red-600"></span>
                                                             Inactive
                                                         </span>`;
-                                                 row.find('.staff-status-cell').html(statusHtml);
+                                                row.find('.staff-status-cell').html(statusHtml);
 
-                                                Swal.fire({ icon: 'success', title: 'Updated', text: 'Staff record updated', timer: 1300, showConfirmButton: false });
+                                                Swal.fire({
+                                                      icon: 'success',
+                                                      title: 'Updated',
+                                                      text: 'Staff record updated',
+                                                      timer: 1300,
+                                                      showConfirmButton: false
+                                                });
                                           }
                                     });
                               });

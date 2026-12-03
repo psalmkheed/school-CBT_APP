@@ -1,7 +1,8 @@
 <?php
-session_start();
+
 require '../../components/header.php';
 require '../../connections/db.php';
+$base = '../';
 
 if (isset($_GET['post_id'])) {
 
@@ -19,9 +20,8 @@ if (isset($_GET['post_id'])) {
             echo "<p class='text-4xl p-8 text-red-500'>Post not found.</p>";
             exit;
       }
-
 } else {
-      echo '<div class="relative flex items-center justify-center fixed h-screen w-full bg-black z-[99999]">
+      echo '<div class="relative flex items-center justify-center h-screen w-full bg-black z-99999">
       <h1 class="absolute text-[10rem] text-gray-900 font-semibold">401</h1>
       <h1 class="animate-pulse text-3xl text-white font-bold"> Unauthorized Access </h1>
       
@@ -31,54 +31,53 @@ if (isset($_GET['post_id'])) {
 }
 
 ?>
-      <div class="relative">
-            <header class="masthead rounded-br-md rounded-bl-md"
-                  style="background-image: url('<?= $base ?>uploads/blogs/<?= $post->blog_image ?>'); background-size:cover">
-            </header>
-            <div class="absolute top-4 left-4 md:top-6 md:left-6 z-50">
-                  <button onclick="goHome()"
-                        class="size-12 rounded-md bg-white backdrop-blur-md border border-white/30 flex items-center justify-center text-gray-400 hover:bg-gray-200 transition-all shadow-sm cursor-pointer"
-                        data-tippy-content="Back to Dashboard">
-                        <i class="bx bx-arrow-left-stroke text-4xl"></i>
-                  </button>
+<div class="relative">
+      <header class="masthead rounded-br-md rounded-bl-md"
+            style="background-image: url('<?= $base ?>uploads/blogs/<?= $post->blog_image ?>'); background-size:cover">
+      </header>
+      <div class="absolute top-4 left-4 md:top-6 md:left-6 z-50">
+            <button onclick="goHome()"
+                  class="size-12 rounded-md bg-white backdrop-blur-md border border-white/30 flex items-center justify-center text-blue-400 hover:bg-blue-200 transition-all shadow-sm cursor-pointer"
+                  data-tippy-content="Back to Dashboard">
+                  <i class="bx bx-arrow-left-stroke text-4xl"></i>
+            </button>
+      </div>
+</div>
+
+<div class='max-w-5xl mx-0 px-6 md:px-4 my-10'>
+      <div class="mb-8">
+            <h1 class="text-3xl md:text-4xl text-blue-700 font-extrabold mb-4 leading-tight"><?= $post->blog_title ?></h1>
+            <div class="flex items-center gap-4 mb-6">
+                  <span class="bg-red-100 text-red-700 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                        <?= $post->blog_category ?>
+                  </span>
+                  <p class="text-sm text-gray-500 font-medium flex items-center gap-1">
+                        <i class="bx bx-calendar text-base"></i>
+                        <?php
+                        $date = new DateTime($post->posted_at);
+                        echo $date->format('d F Y');
+                        ?>
+                  </p>
             </div>
       </div>
 
-      <div class='max-w-5xl mx-auto px-6 md:px-12 mb-12 mt-10'>
-            <div class="mb-8">
-                  <h1 class="text-3xl md:text-4xl text-blue-700 font-extrabold mb-4 leading-tight"><?= $post->blog_title ?></h1>
-                  <div class="flex items-center gap-4 mb-6">
-                        <span class="bg-red-100 text-red-700 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
-                              <?= $post->blog_category ?>
-                        </span>
-                        <p class="text-sm text-gray-500 font-medium flex items-center gap-1">
-                              <i class="bx bx-calendar text-base"></i>
-                              <?php
-                              $date = new DateTime($post->posted_at);
-                              echo $date->format('d F Y');
-                              ?>
-                        </p>
-                  </div>
-            </div>
-            
-            <div class="ck-content w-full text-gray-700 text-lg leading-relaxed space-y-4" id="ck-content">
-                  <?= $post->blog_message ?>
-            </div>
+      <div class="ck-content w-full text-gray-700 text-lg leading-relaxed space-y-4" id="ck-content">
+            <?= $post->blog_message ?>
       </div>
+</div>
 
 </div>
 
 <!-- show ads on every page -->
 <script>
-      document.addEventListener("DOMContentLoaded", function () {
+      document.addEventListener("DOMContentLoaded", function() {
 
             const blog = document.getElementById("ck-content");
             if (!blog) return;
 
             const paragraphs = blog.querySelectorAll("p");
 
-            const ads = [
-                  {
+            const ads = [{
                         position: 3,
                         html: `
                 <div class="inline-ad">
@@ -105,7 +104,7 @@ if (isset($_GET['post_id'])) {
                     </a>
                 </div>`
                   },
-                     {
+                  {
                         position: 16,
                         html: `
                 <div class="inline-ad" style="background-color: #f3f3f3;">
@@ -126,7 +125,7 @@ if (isset($_GET['post_id'])) {
       
                 </div>`
                   },
-                     {
+                  {
                         position: 25,
                         html: `
                 <div class="inline-ad" style="background-color: #f3f3f3;">
@@ -146,8 +145,8 @@ if (isset($_GET['post_id'])) {
                 </ul>
       
                 </div>`
-                  } ,
-                     {
+                  },
+                  {
                         position: 40,
                         html: `
                 <div class="inline-ad" style="background-color: #f3f3f3;">

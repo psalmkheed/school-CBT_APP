@@ -18,11 +18,11 @@ $classes = $stmt->fetchAll(PDO::FETCH_ASSOC);
                 <i class="bx bx-arrow-left-stroke text-4xl"></i>
             </button>
             <div class="flex items-center gap-3">
-                <div class="size-10 rounded-2xl bg-emerald-100 flex items-center justify-center shrink-0 shadow-sm border border-emerald-200">
-                    <i class="bx bx-transfer-alt text-emerald-600 text-2xl"></i>
+                <div class="size-8 rounded-full bg-emerald-100 flex items-center justify-center shrink-0 shadow-sm border border-emerald-200">
+                    <i class="fas fa-exchange-alt text-emerald-600 text-lg"></i>
                 </div>
                 <div>
-                    <h3 class="text-xl md:text-2xl font-semibold text-gray-800 tracking-tight">Student Promotion</h3>
+                    <h3 class="text-xl md:text-xl font-bold text-gray-800 ">Student Promotion</h3>
                     <p class="text-sm text-gray-400 font-medium">Batch promote students to new classes for the new term.</p>
                 </div>
             </div>
@@ -31,18 +31,18 @@ $classes = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     <!-- Main Content -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pb-20">
-        
+
         <!-- Left Panel: Configuration -->
         <div class="lg:col-span-4 space-y-6">
             <div class="bg-white rounded-3xl p-6 border border-gray-100 shadow-[0_2px_20px_rgb(0,0,0,0.04)]">
                 <h4 class="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-6">1. Setup Promotion</h4>
-                
+
                 <div class="space-y-4">
                     <div>
                         <label class="block text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-1.5">From Class (Current)</label>
                         <select id="fromClass" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-emerald-100 focus:border-emerald-400 text-sm font-semibold text-gray-700 transition-all">
                             <option value="">Select Current Class</option>
-                            <?php foreach($classes as $c): ?>
+                            <?php foreach ($classes as $c): ?>
                                 <option value="<?= htmlspecialchars($c['class']) ?>" data-id="<?= $c['id'] ?>" data-next="<?= $c['next_class_id'] ?? '' ?>"><?= htmlspecialchars($c['class']) ?></option>
                             <?php endforeach; ?>
                         </select>
@@ -50,7 +50,7 @@ $classes = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
                     <div class="flex justify-center py-2">
                         <div class="size-8 rounded-full bg-gray-50 border border-gray-100 flex items-center justify-center text-gray-400 shrink-0">
-                            <i class="bx bx-down-arrow-alt text-xl"></i>
+                            <i class="bx bx-arrow-down-stroke text-lg"></i>
                         </div>
                     </div>
 
@@ -58,7 +58,7 @@ $classes = $stmt->fetchAll(PDO::FETCH_ASSOC);
                         <label class="block text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-1.5">To Class (Next)</label>
                         <select id="toClass" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-emerald-100 focus:border-emerald-400 text-sm font-semibold text-gray-700 transition-all">
                             <option value="">Select Destination Class</option>
-                            <?php foreach($classes as $c): ?>
+                            <?php foreach ($classes as $c): ?>
                                 <option value="<?= htmlspecialchars($c['class']) ?>" data-id="<?= $c['id'] ?>" data-next="<?= $c['next_class_id'] ?? '' ?>"><?= htmlspecialchars($c['class']) ?></option>
                             <?php endforeach; ?>
                             <option value="Graduated">Graduated (Leave School)</option>
@@ -72,7 +72,7 @@ $classes = $stmt->fetchAll(PDO::FETCH_ASSOC);
                     </button>
                 </div>
             </div>
-            
+
             <!-- Warning Card -->
             <div class="bg-orange-50 rounded-3xl p-6 border border-orange-100">
                 <div class="flex gap-3 text-orange-800">
@@ -126,7 +126,7 @@ $classes = $stmt->fetchAll(PDO::FETCH_ASSOC);
 </div>
 
 <script>
-    if(typeof tippy !== 'undefined') tippy('[data-tippy-content]');
+    if (typeof tippy !== 'undefined') tippy('[data-tippy-content]');
 
     let loadedStudents = [];
 
@@ -136,13 +136,13 @@ $classes = $stmt->fetchAll(PDO::FETCH_ASSOC);
         const $selected = $(this).find(':selected');
         const nextId = $selected.attr('data-next');
         const selectedId = parseInt($selected.data('id'));
-        
-        if(nextId && nextId !== '') {
+
+        if (nextId && nextId !== '') {
             if (nextId === '0') {
                 $('#toClass').val('Graduated');
             } else {
                 const $nextOption = $('#toClass').find(`option[data-id="${nextId}"]`);
-                if($nextOption.length > 0) {
+                if ($nextOption.length > 0) {
                     $nextOption.prop('selected', true);
                 } else {
                     $('#toClass').val('Graduated');
@@ -152,7 +152,7 @@ $classes = $stmt->fetchAll(PDO::FETCH_ASSOC);
             // Fallback to mathematical ID + 1 if not mapped in DB
             const fallbackId = selectedId + 1;
             const $nextOption = $('#toClass').find(`option[data-id="${fallbackId}"]`);
-            if($nextOption.length > 0) {
+            if ($nextOption.length > 0) {
                 $nextOption.prop('selected', true);
             } else {
                 $('#toClass').val('Graduated');
@@ -166,12 +166,12 @@ $classes = $stmt->fetchAll(PDO::FETCH_ASSOC);
         const fromClass = $('#fromClass').val();
         const toClass = $('#toClass').val();
 
-        if(!fromClass) {
+        if (!fromClass) {
             showAlert('error', 'Please select the "From Class" to load students.');
             return;
         }
 
-        if(fromClass === toClass) {
+        if (fromClass === toClass) {
             showAlert('warning', 'The current class and destination class cannot be the same.');
             return;
         }
@@ -183,9 +183,11 @@ $classes = $stmt->fetchAll(PDO::FETCH_ASSOC);
         $.ajax({
             url: BASE_URL + 'admin/auth/promote_api.php?action=get_students',
             type: 'POST',
-            data: { class: fromClass },
+            data: {
+                class: fromClass
+            },
             success: function(res) {
-                if(res.status === 'success') {
+                if (res.status === 'success') {
                     loadedStudents = res.data;
                     renderStudents();
                 } else {
@@ -202,7 +204,7 @@ $classes = $stmt->fetchAll(PDO::FETCH_ASSOC);
     });
 
     function renderStudents() {
-        if(loadedStudents.length === 0) {
+        if (loadedStudents.length === 0) {
             $('#studentsPlaceholder').removeClass('hidden').html(`
                 <div class="size-20 rounded-full bg-gray-50 flex items-center justify-center mb-4">
                     <i class="bx bx-user-x text-3xl text-gray-300"></i>
@@ -266,12 +268,12 @@ $classes = $stmt->fetchAll(PDO::FETCH_ASSOC);
             selectedIds.push($(this).val());
         });
 
-        if(!toClass) {
+        if (!toClass) {
             showAlert('error', 'Please select a destination "To Class".');
             return;
         }
 
-        if(selectedIds.length === 0) {
+        if (selectedIds.length === 0) {
             showAlert('warning', 'Please select at least one student to promote.');
             return;
         }
@@ -285,7 +287,7 @@ $classes = $stmt->fetchAll(PDO::FETCH_ASSOC);
             confirmButtonText: 'Yes, Promote Them',
             cancelButtonText: 'Cancel'
         }).then((result) => {
-            if(result.isConfirmed) {
+            if (result.isConfirmed) {
                 const btn = $(this);
                 const originalHtml = btn.html();
                 btn.html('<i class="bx bx-loader-alt bx-spin text-xl"></i> Applying...').prop('disabled', true);
@@ -299,7 +301,7 @@ $classes = $stmt->fetchAll(PDO::FETCH_ASSOC);
                         student_ids: selectedIds
                     },
                     success: function(res) {
-                        if(res.status === 'success') {
+                        if (res.status === 'success') {
                             Swal.fire({
                                 icon: 'success',
                                 title: 'Promotion Successful',
@@ -322,5 +324,4 @@ $classes = $stmt->fetchAll(PDO::FETCH_ASSOC);
             }
         });
     });
-
 </script>

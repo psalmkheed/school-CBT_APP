@@ -84,7 +84,7 @@ function getEducationalLevel($className) {
 </div>
 
 <!-- Add/Edit Slot Modal -->
-<div class="hidden fixed inset-0 bg-black/90 flex items-center justify-center p-2 z-[99999] backdrop-blur-md" id="slotModal">
+<div class="hidden fixed inset-0 bg-black/50 flex items-center justify-center p-2 z-[99999] backdrop-blur-md" id="slotModal">
     <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md mx-4 overflow-hidden fadeIn">
         <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100 bg-gray-50">
             <div class="flex items-center gap-2">

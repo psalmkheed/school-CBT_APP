@@ -1,5 +1,4 @@
 <?php
-session_start();
 require '../../connections/db.php';
 
 if (!isset($_SESSION['role']) || !in_array($_SESSION['role'], ['admin', 'super'])) {
@@ -33,7 +32,7 @@ foreach ($broadcasts as $item) {
     echo '  <p class="text-xs text-gray-500">' . $date . '</p>';
     echo '</td>';
     echo '<td class="px-6 py-4 align-middle whitespace-nowrap">';
-    echo '  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest ' . $statusColor . '">' . $statusText . '</span>';
+    echo '  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase ' . $statusColor . '">' . $statusText . '</span>';
     echo '</td>';
     echo '<td class="px-6 py-4 text-right align-middle whitespace-nowrap">';
     echo '  <button data-id="' . $item['id'] . '" class="edit-broadcast-btn mr-2 size-8 inline-flex items-center justify-center rounded-xl bg-orange-50 text-orange-600 hover:bg-orange-500 hover:text-white transition-all shadow-sm" data-tippy-content="Edit"><i class="bx bx-edit text-lg"></i></button>';

@@ -1,5 +1,5 @@
 <?php
-session_start();
+
 require '../connections/db.php';
 
 $id = $_SESSION['user_id'];
@@ -285,7 +285,7 @@ if ($result->role === 'staff') {
 </div>
 
 <!-- ── Change Password Modal ─────────────────────────────────────────────── -->
-<div id="passwordModal" class="fixed inset-0 bg-black/90 z-[99999] flex items-center justify-center hidden backdrop-blur-md">
+<div id="passwordModal" class="fixed inset-0 bg-black/50 z-[99999] flex items-center justify-center hidden backdrop-blur-md">
       <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md mx-4 overflow-hidden fadeIn">
 
             <!-- Modal Header -->

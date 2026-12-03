@@ -108,7 +108,7 @@ $all_staff = $staff_stmt->fetchAll(PDO::FETCH_OBJ);
 </div>
 
 <!-- create class form modal  -->
-<div class="hidden fixed inset-0 bg-black/90 flex items-center justify-center p-2 z-[99999] backdrop-blur-md"
+<div class="hidden fixed inset-0 bg-black/50 flex items-center justify-center p-2 z-[99999] backdrop-blur-md"
       id="classModal">
       <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md mx-4 overflow-hidden fadeIn">
 

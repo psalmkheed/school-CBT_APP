@@ -100,7 +100,7 @@ $announcements_list = $ann_stmt->fetchAll(PDO::FETCH_OBJ);
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= strtoupper($config->school_name) ?> Parent Portal - Dashboard</title>
     <meta name="theme-color" content="<?= htmlspecialchars($config->school_primary ?? '#4f46e5') ?>">
-          <link rel="icon" type="image" href="<?= $base ?>../uploads/school_logo/">
+    <link rel="icon" type="image" href="<?= $base . ltrim($config->school_logo ?? '', '/') ?>" />
     <link href="../src/output.css?v=<?= time() ?>" rel="stylesheet">
     <link href="../src/input.css" rel="stylesheet">
     <link href="../src/boxicons.css" rel="stylesheet">
@@ -133,8 +133,12 @@ $announcements_list = $ann_stmt->fetchAll(PDO::FETCH_OBJ);
             </div>
             
             <nav class="p-4 space-y-2 md:mt-4 mt-0">
-                <a href="index.php" class="sidebar-link active flex items-center gap-3 px-4 py-3 rounded-xl transition-all">
+                <a href="index.php" id="sideParentHome" class="sidebar-link li active flex items-center gap-3 px-4 py-3 rounded-xl transition-all">
                     <i class="bx bx-home-alt text-xl"></i> Dashboard
+                </a>
+                <a href="#" id="sideParentComplaints" class="sidebar-link li flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-indigo-50 hover:text-indigo-600 transition-all cursor-pointer font-medium text-gray-600">
+                    <i class="bx 
+bx-message-bubble-x text-xl"></i> Complaints
                 </a>
             </nav>
         </div>

@@ -4,9 +4,11 @@ require_once __DIR__ . '/functions.php';
 
 date_default_timezone_set('Africa/Lagos');
 
+
 // Build APP_URL dynamically so it works in both subdirectories and virtual host roots
 $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
 $doc_root = str_replace('\\', '/', realpath($_SERVER['DOCUMENT_ROOT']));
+
 $app_root = str_replace('\\', '/', dirname(__DIR__));
 // connections/db.php is in /connections, so __DIR__ is .../school_app/connections
 $base_path = str_ireplace($doc_root, '', $app_root);
@@ -31,6 +33,7 @@ if (!ob_get_level()) {
 
 // Start session safely (only if one isn't already active)
 if (session_status() === PHP_SESSION_NONE) {
+    session_name('school_app');
     session_start();
 }
 
@@ -40,7 +43,13 @@ try {
     $user = 'blaqdev';
     $pass = 'codingscience';
 
-    $conn = new PDO("mysql:host=$host;dbname=$dbname;charset=utf8mb4", $user, $pass);
+    $conn = new PDO(
+        "mysql:host=$host;
+    dbname=$dbname;
+    charset=utf8mb4",
+        $user,
+        $pass
+    );
     $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     $conn->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_OBJ);
 
@@ -77,7 +86,6 @@ try {
             ':c' => 'None'
         ]);
     }
-
 } catch (PDOException $e) {
     error_log("Database connection failed: " . $e->getMessage());
     die("Database connection failed. Please contact the administrator.");
@@ -104,7 +112,6 @@ if (!isset($_SESSION['last_cleanup_time']) || (time() - $_SESSION['last_cleanup_
         ")->execute();
 
         $_SESSION['last_cleanup_time'] = time();
-
     } catch (PDOException $e) {
         error_log("Background Cleanup Error: " . $e->getMessage());
     }

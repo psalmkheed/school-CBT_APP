@@ -6,12 +6,12 @@ require __DIR__ . '/../auth/check.php';
 $check_config = $conn->prepare('SELECT * FROM school_config');
 $check_config->execute();
 
+$base = APP_URL;
 if ($check_config->rowCount() < 1) {
       session_unset();
       session_destroy();
       header("Location: {$base}index.php");
-}
-;
+};
 // -------------------------------------------------------------//
 
 // Only admins can access this page
@@ -153,7 +153,7 @@ $all_staff = $teacher_populate->fetchAll(PDO::FETCH_OBJ);
                                           <?= date('l, F j, Y') ?>
                                     </p>
                                     <h3 class="text-2xl md:text-3xl font-bold text-white mb-1">
-                                          Welcome back, <?= ucfirst($user->role) ?> 👋
+                                          Welcome back, <?= ucfirst($user->role) ?>👋
                                     </h3>
                                     <p class="text-emerald-50 text-sm opacity-90">
                                           Welcome back to your administrative command center.
@@ -199,7 +199,7 @@ $all_staff = $teacher_populate->fetchAll(PDO::FETCH_OBJ);
                               </div>
                               <div>
                                     <h4 class="text-sm font-bold text-gray-800">Quick Announcement</h4>
-                                    <p class="text-[10px] text-gray-400 font-semibold uppercase tracking-wider">Broadcast to all students & staff</p>
+                                    <p class="text-[10px] text-gray-400 font-semibold uppercase">Broadcast to all students & staff</p>
                               </div>
                         </div>
                         <form id="quickAnnouncementForm" method="POST" class="flex flex-col md:flex-row gap-3">
@@ -225,11 +225,11 @@ $all_staff = $teacher_populate->fetchAll(PDO::FETCH_OBJ);
                         <div
                               class="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 flex items-center gap-4 group hover:shadow-md transition-all duration-300 hover:-translate-y-0.5">
                               <div
-                                    class="w-14 h-14 rounded-2xl bg-gradient-to-br from-orange-400 to-orange-600 flex items-center justify-center shadow-lg shadow-orange-200 flex-shrink-0">
+                                    class="w-10 h-10 rounded-2xl bg-gradient-to-br from-orange-400 to-orange-600 flex items-center justify-center shadow-lg shadow-orange-200 flex-shrink-0">
                                     <i class="bx-group text-2xl text-white"></i>
                               </div>
                               <div>
-                                    <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Total
+                                    <p class="text-xs font-semibold text-gray-400 uppercase">Total
                                           Students</p>
                                     <h3 class="text-3xl md:text-3xl font-extrabold text-gray-800 leading-tight">
                                           <?= $count_student_result ?: 0 ?>
@@ -252,11 +252,11 @@ $all_staff = $teacher_populate->fetchAll(PDO::FETCH_OBJ);
                         <div
                               class="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 flex items-center gap-4 group hover:shadow-md transition-all duration-300 hover:-translate-y-0.5">
                               <div
-                                    class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center shadow-lg shadow-emerald-200 flex-shrink-0">
+                                    class="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center shadow-lg shadow-emerald-200 flex-shrink-0">
                                     <i class="bx-briefcase text-2xl text-white"></i>
                               </div>
                               <div>
-                                    <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Total Staff
+                                    <p class="text-xs font-semibold text-gray-400 uppercase">Total Staff
                                     </p>
                                     <h3 class="text-3xl md:text-3xl font-extrabold text-gray-800 leading-tight">
                                           <?= $count_staff_result ?: 0 ?>
@@ -279,11 +279,11 @@ $all_staff = $teacher_populate->fetchAll(PDO::FETCH_OBJ);
                         <div
                               class="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 flex items-center gap-4 group hover:shadow-md transition-all duration-300 hover:-translate-y-0.5">
                               <div
-                                    class="w-14 h-14 rounded-2xl bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center shadow-lg shadow-blue-200 flex-shrink-0">
+                                    class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center shadow-lg shadow-blue-200 flex-shrink-0">
                                     <i class="bx-book-open text-2xl text-white"></i>
                               </div>
                               <div>
-                                    <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Total Users
+                                    <p class="text-xs font-semibold text-gray-400 uppercase">Total Users
                                     </p>
                                     <h3 class="text-3xl md:text-3xl font-extrabold text-gray-800 leading-tight">
                                           <?= ($count_student_result ?: 0) + ($count_staff_result ?: 0) ?>
@@ -295,36 +295,36 @@ $all_staff = $teacher_populate->fetchAll(PDO::FETCH_OBJ);
                         <div
                               class="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 flex items-center gap-4 group hover:shadow-md transition-all duration-300 hover:-translate-y-0.5">
                               <div
-                                    class="w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center shadow-lg shadow-purple-200 flex-shrink-0">
+                                    class="w-10 h-10 rounded-2xl bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center shadow-lg shadow-purple-200 flex-shrink-0">
                                     <i class="bx-whiteboard text-2xl text-white"></i>
                               </div>
                               <div>
-                                    <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Exams Created
+                                    <p class="text-xs font-semibold text-gray-400 uppercase">Exams Created
                                     </p>
                                     <h3 class="text-3xl md:text-3xl font-extrabold text-gray-800 leading-tight">
-                  <?= $count_exams_result ?: 0 ?>
-            </h3>
-      </div>
-</div>
+                                          <?= $count_exams_result ?: 0 ?>
+                                    </h3>
+                              </div>
+                        </div>
 
-<!-- Attendance Card -->
-<div
-      class="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 flex items-center gap-4 group hover:shadow-md transition-all duration-300 hover:-translate-y-0.5">
-      <div
-            class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-400 to-indigo-600 flex items-center justify-center shadow-lg shadow-blue-200 flex-shrink-0">
-            <i class="bx bx-calendar-check text-2xl text-white"></i>
-      </div>
-      <div>
-            <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Present Today
-            </p>
-            <h3 class="text-3xl md:text-3xl font-extrabold text-gray-800 leading-tight">
-                  <?= $today_present ?>
-            </h3>
-            <p class="text-[10px] text-gray-400 font-bold uppercase tracking-widest">
-                  <?= $today_total > 0 ? round(($today_present / $today_total) * 100) : 0 ?>% Rate
-            </p>
-      </div>
-</div>
+                        <!-- Attendance Card -->
+                        <div
+                              class="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 flex items-center gap-4 group hover:shadow-md transition-all duration-300 hover:-translate-y-0.5">
+                              <div
+                                    class="w-10 h-10 rounded-2xl bg-gradient-to-br from-blue-400 to-indigo-600 flex items-center justify-center shadow-lg shadow-blue-200 flex-shrink-0">
+                                    <i class="bx bx-calendar-check text-2xl text-white"></i>
+                              </div>
+                              <div>
+                                    <p class="text-xs font-semibold text-gray-400 uppercase">Present Today
+                                    </p>
+                                    <h3 class="text-3xl md:text-3xl font-extrabold text-gray-800 leading-tight">
+                                          <?= $today_present ?>
+                                    </h3>
+                                    <p class="text-[10px] text-gray-400 font-bold uppercase">
+                                          <?= $today_total > 0 ? round(($today_present / $today_total) * 100) : 0 ?>% Rate
+                                    </p>
+                              </div>
+                        </div>
                   </div>
 
                   <!-- Charts & Support Row -->
@@ -340,7 +340,7 @@ $all_staff = $teacher_populate->fetchAll(PDO::FETCH_OBJ);
                                           <div>
                                                 <h4 class="text-sm font-bold text-gray-800">Registration Trends</h4>
                                                 <p
-                                                      class="text-[10px] text-gray-400 font-semibold uppercase tracking-wider">
+                                                      class="text-[10px] text-gray-400 font-semibold uppercase">
                                                       6-Month
                                                       Growth Analysis</p>
                                           </div>
@@ -350,13 +350,13 @@ $all_staff = $teacher_populate->fetchAll(PDO::FETCH_OBJ);
                                     <canvas id="growthChart"></canvas>
                                     <script>
                                           (function() {
-                                                window.initGrowthChart = function () {
+                                                window.initGrowthChart = function() {
                                                       const canvas = document.getElementById('growthChart');
                                                       if (!canvas) return;
                                                       if (window.theGrowthChart instanceof Chart) window.theGrowthChart.destroy();
                                                       const ctx = canvas.getContext('2d');
                                                       window.theGrowthChart = new Chart(ctx, {
-                                                            type: 'bar', 
+                                                            type: 'bar',
                                                             data: {
                                                                   labels: <?= json_encode($months) ?>,
                                                                   datasets: [{
@@ -380,12 +380,31 @@ $all_staff = $teacher_populate->fetchAll(PDO::FETCH_OBJ);
                                                                         legend: {
                                                                               display: true,
                                                                               position: 'bottom',
-                                                                              labels: { usePointStyle: true, font: { size: 10, weight: '700' } }
+                                                                              labels: {
+                                                                                    usePointStyle: true,
+                                                                                    font: {
+                                                                                          size: 10,
+                                                                                          weight: '700'
+                                                                                    }
+                                                                              }
                                                                         }
                                                                   },
                                                                   scales: {
-                                                                        y: { beginAtZero: true, grid: { display: true, color: 'rgba(0,0,0,0.03)' }, ticks: { stepSize: 1 } },
-                                                                        x: { grid: { display: false } }
+                                                                        y: {
+                                                                              beginAtZero: true,
+                                                                              grid: {
+                                                                                    display: true,
+                                                                                    color: 'rgba(0,0,0,0.03)'
+                                                                              },
+                                                                              ticks: {
+                                                                                    stepSize: 1
+                                                                              }
+                                                                        },
+                                                                        x: {
+                                                                              grid: {
+                                                                                    display: false
+                                                                              }
+                                                                        }
                                                                   }
                                                             }
                                                       });
@@ -407,61 +426,61 @@ $all_staff = $teacher_populate->fetchAll(PDO::FETCH_OBJ);
                                           <div>
                                                 <h4 class="text-sm font-bold text-gray-800">Support & Chat Inbox</h4>
                                                 <p
-                                                      class="text-[10px] text-gray-400 font-semibold uppercase tracking-wider">
+                                                      class="text-[10px] text-gray-400 font-semibold uppercase">
                                                       Direct
                                                       Inquiries</p>
                                           </div>
                                     </div>
                                     <button onclick="openChatSupport()"
-                                          class="px-4 py-1.5 bg-emerald-50 text-emerald-600 rounded-full text-[10px] font-bold uppercase tracking-widest hover:bg-emerald-100 transition cursor-pointer">
+                                          class="px-4 py-1.5 bg-emerald-50 text-emerald-600 rounded-full text-[10px] font-bold uppercase hover:bg-emerald-100 transition cursor-pointer">
                                           Launch Support <i class="bx bx-right-top-arrow-circle align-middle ml-1"></i>
                                     </button>
                               </div>
                               <?php if (count($results) > 0): ?>
-                                                <div class="space-y-4 max-h-64 overflow-y-auto pr-1">
-                                                <?php foreach (array_slice($results, 0, 4) as $msg): ?>
-                                                      <div onclick='openChatSupport(<?= json_encode($msg->username) ?>, <?= json_encode($msg->subject) ?>, <?= json_encode($msg->message) ?>, <?= json_encode(date("h:i A", strtotime($msg->created_at))) ?>)'
+                                    <div class="space-y-4 max-h-64 overflow-y-auto pr-1">
+                                          <?php foreach (array_slice($results, 0, 4) as $msg): ?>
+                                                <div onclick='openChatSupport(<?= json_encode($msg->username) ?>, <?= json_encode($msg->subject) ?>, <?= json_encode($msg->message) ?>, <?= json_encode(date("h:i A", strtotime($msg->created_at))) ?>)'
                                                       class="flex items-center gap-3 p-2.5 rounded-2xl hover:bg-emerald-50/50 transition-all duration-300 border border-transparent hover:border-emerald-100 group cursor-pointer">
                                                       <div class="relative">
                                                             <div
-                                                      class="w-10 h-10 rounded-full bg-gray-100 border-2 border-white shadow-sm flex items-center justify-center overflow-hidden">
-                                                      <i class="bx bx-user text-lg text-gray-400"></i>
-                                                </div>
-                                                <span
-                                                      class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-500 border-2 border-white rounded-full"></span>
-                                          </div>
-                                          <div class="flex-1 min-w-0">
-                                                <div class="flex justify-between items-center mb-0.5">
-                                                      <p class="text-xs font-bold text-gray-800 truncate">
-                                                            <?= htmlspecialchars($msg->username ?? 'Sender') ?>
-                                                            </p>
+                                                                  class="w-10 h-10 rounded-full bg-gray-100 border-2 border-white shadow-sm flex items-center justify-center overflow-hidden">
+                                                                  <i class="bx bx-user text-lg text-gray-400"></i>
+                                                            </div>
                                                             <span
-                                                                  class="text-[9px] font-semibold text-gray-400"><?= date('M j, h:i A', strtotime($msg->created_at ?? 'now')) ?></span>
+                                                                  class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-500 border-2 border-white rounded-full"></span>
                                                       </div>
-                                                      <p class="text-[11px] text-gray-500 truncate font-semibold">
-                                                            <?= htmlspecialchars($msg->subject ?? 'New Inquiry Message') ?>
-                                                      </p>
-                                          </div>
-                                          <div
-                                                class="w-1.5 h-1.5 rounded-full bg-emerald-500 opacity-0 group-hover:opacity-100 transition-opacity">
-                                          </div>
-                                    </div>
+                                                      <div class="flex-1 min-w-0">
+                                                            <div class="flex justify-between items-center mb-0.5">
+                                                                  <p class="text-xs font-bold text-gray-800 truncate">
+                                                                        <?= htmlspecialchars($msg->username ?? 'Sender') ?>
+                                                                  </p>
+                                                                  <span
+                                                                        class="text-[9px] font-semibold text-gray-400"><?= date('M j, h:i A', strtotime($msg->created_at ?? 'now')) ?></span>
+                                                            </div>
+                                                            <p class="text-[11px] text-gray-500 truncate font-semibold">
+                                                                  <?= htmlspecialchars($msg->subject ?? 'New Inquiry Message') ?>
+                                                            </p>
+                                                      </div>
+                                                      <div
+                                                            class="w-1.5 h-1.5 rounded-full bg-emerald-500 opacity-0 group-hover:opacity-100 transition-opacity">
+                                                      </div>
+                                                </div>
                                           <?php endforeach ?>
-                                          </div>
-                                          <?php else: ?>
+                                    </div>
+                              <?php else: ?>
                                     <div
                                           class="text-center py-10 bg-gray-50/50 rounded-3xl border border-dashed border-gray-200">
                                           <div
                                                 class="w-14 h-14 rounded-full bg-white shadow-sm flex items-center justify-center mx-auto mb-4">
                                                 <i class="bx bx-message text-gray-300 text-2xl"></i>
                                           </div>
-                                          <p class="text-xs font-bold text-gray-400 uppercase tracking-widest">Your Inbox is
+                                          <p class="text-xs font-bold text-gray-400 uppercase">Your Inbox is
                                                 Clear</p>
                                           <p class="text-[10px] text-gray-400 mt-1">No pending support inquiries at the
                                                 moment.</p>
                                     </div>
                               <?php endif ?>
-                                          </div>
+                        </div>
                   </div>
 
             </div>
@@ -469,7 +488,7 @@ $all_staff = $teacher_populate->fetchAll(PDO::FETCH_OBJ);
 
 </main>
 <!-- Create Session form modal  -->
-<div class="fixed inset-0 bg-black/90 z-[99999] flex items-center justify-center hidden backdrop-blur-md"
+<div class="fixed inset-0 bg-black/50 z-[99999] flex items-center justify-center hidden backdrop-blur-md"
       id="sessionModal">
       <div
             class="bg-white rounded-2xl shadow-2xl w-full max-w-xl mx-4 overflow-hidden fadeIn max-h-[90vh] flex flex-col">
@@ -494,7 +513,7 @@ $all_staff = $teacher_populate->fetchAll(PDO::FETCH_OBJ);
                   <!-- Session Name Section -->
                   <div class="bg-gray-50/50 p-4 rounded-xl border border-gray-100">
                         <label for="session"
-                              class="text-[10px] font-bold text-gray-400 uppercase tracking-widest block mb-2">School
+                              class="text-[10px] font-bold text-gray-400 uppercase block mb-2">School
                               Session Year</label>
                         <select id="session" name="session" required
                               class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:border-transparent transition bg-white shadow-sm">
@@ -523,7 +542,7 @@ $all_staff = $teacher_populate->fetchAll(PDO::FETCH_OBJ);
                               <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     <div class="md:col-span-2">
                                           <label
-                                                class="text-[10px] font-bold text-gray-400 uppercase tracking-widest block mb-1.5">Term
+                                                class="text-[10px] font-bold text-gray-400 uppercase block mb-1.5">Term
                                                 Name</label>
                                           <select name="terms[0][term]" required
                                                 class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400 transition bg-white">
@@ -534,14 +553,14 @@ $all_staff = $teacher_populate->fetchAll(PDO::FETCH_OBJ);
                                     </div>
                                     <div>
                                           <label
-                                                class="text-[10px] font-bold text-gray-400 uppercase tracking-widest block mb-1.5">Starts
+                                                class="text-[10px] font-bold text-gray-400 uppercase block mb-1.5">Starts
                                                 On</label>
                                           <input type="date" name="terms[0][start_date]" required
                                                 class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400 transition">
                                     </div>
                                     <div>
                                           <label
-                                                class="text-[10px] font-bold text-gray-400 uppercase tracking-widest block mb-1.5">Ends
+                                                class="text-[10px] font-bold text-gray-400 uppercase block mb-1.5">Ends
                                                 On</label>
                                           <input type="date" name="terms[0][end_date]" required
                                                 class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400 transition">
@@ -553,7 +572,7 @@ $all_staff = $teacher_populate->fetchAll(PDO::FETCH_OBJ);
                   <!-- Actions Section -->
                   <div class="flex flex-col gap-3 py-2 shrink-0">
                         <button type="button" id="add-term-btn"
-                              class="w-full py-3 border-2 border-dashed border-gray-200 rounded-xl text-gray-400 hover:text-emerald-600 hover:border-emerald-400 hover:bg-emerald-50/50 transition-all duration-300 text-xs font-bold uppercase tracking-widest flex items-center justify-center gap-2 group cursor-pointer">
+                              class="w-full py-3 border-2 border-dashed border-gray-200 rounded-xl text-gray-400 hover:text-emerald-600 hover:border-emerald-400 hover:bg-emerald-50/50 transition-all duration-300 text-xs font-bold uppercase flex items-center justify-center gap-2 group cursor-pointer">
                               <i class="bx bx-plus-circle text-lg group-hover:scale-110 transition-transform"></i>
                               Add Another Term to this Session
                         </button>
@@ -574,7 +593,7 @@ $all_staff = $teacher_populate->fetchAll(PDO::FETCH_OBJ);
 
 <!-- greetings Modal -->
 <?php if (isset($_SESSION['show_welcome']) && $_SESSION['show_welcome'] === true): ?>
-      <div class="w-full h-screen bg-black/90 flex items-center justify-center fixed top-0 left-0 z-[99999] backdrop-blur-md"
+      <div class="w-full h-screen bg-black/50 flex items-center justify-center fixed top-0 left-0 z-[99999] backdrop-blur-md"
             id="greetingsModal">
             <!-- msg container -->
             <div class="relative rounded-2xl bg-white p-6 shadow-md border-gray-200/80 w-[450px] max-w-[95%] backdrop-blur-sm fade-in-bottom"
@@ -592,16 +611,16 @@ $all_staff = $teacher_populate->fetchAll(PDO::FETCH_OBJ);
                                     <i class="bx-shield-quarter text-4xl text-emerald-600"></i>
                               </div>
                               <h3 class="text-2xl font-bold text-gray-800 text-center">Admin Portal</h3>
-                              <p class="text-sm font-semibold text-gray-400 uppercase tracking-widest">
+                              <p class="text-sm font-semibold text-gray-400 uppercase">
                                     <?= strtoupper(explode(' ', $result->school_name ?? 'SCHOOL')[0]) ?> Management System
                               </p>
-                              </div>
-                              
-                              <p class="text-lg text-gray-500 text-center leading-relaxed">
+                        </div>
+
+                        <p class="text-lg text-gray-500 text-center leading-relaxed">
                               Welcome, <span
                                     class="text-emerald-600 font-bold"><?= ucfirst($_SESSION['first_name']) ?></span>. <br>
                               Ready to manage your academic ecosystem?
-                              </p>
+                        </p>
 
                         <div class="grid grid-cols-2 gap-3">
                               <div
@@ -651,7 +670,7 @@ $all_staff = $teacher_populate->fetchAll(PDO::FETCH_OBJ);
                               <h3 class="text-sm font-bold text-gray-800">Support Helper</h3>
                               <div class="flex items-center gap-1.5">
                                     <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                                    <span class="text-[10px] font-bold text-emerald-600 uppercase tracking-widest"
+                                    <span class="text-[10px] font-bold text-emerald-600 uppercase"
                                           id="activeChatUser">Active Helpdesk</span>
                               </div>
                         </div>
@@ -712,11 +731,11 @@ $all_staff = $teacher_populate->fetchAll(PDO::FETCH_OBJ);
                               <i class="bx bx-user text-3xl text-gray-400"></i>
                         </div>
                         <h4 class="text-sm font-bold text-gray-800 mt-2">${username}</h4>
-                        <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Inquiry Ticket #Live</span>
+                        <span class="text-[10px] font-bold text-gray-400 uppercase">Inquiry Ticket #Live</span>
                   </div>
                   
                   <div class="bg-white p-4 rounded-2xl rounded-tl-none border border-gray-100 shadow-sm max-w-[85%]">
-                        <div class="text-[9px] font-bold text-emerald-600 mb-1 uppercase tracking-wider">Subject: ${subject}</div>
+                        <div class="text-[9px] font-bold text-emerald-600 mb-1 uppercase">Subject: ${subject}</div>
                         <p class="text-sm text-gray-600 leading-relaxed font-semibold">${message}</p>
                         <span class="text-[9px] text-gray-400 mt-2 block font-bold">${time}</span>
                   </div>
@@ -742,7 +761,7 @@ $all_staff = $teacher_populate->fetchAll(PDO::FETCH_OBJ);
                         subject: 'Support Reply: ' + currentChatSubject,
                         message: message
                   },
-                  success: function (response) {
+                  success: function(response) {
                         if (response.status === 'success') {
                               const replyHtml = `
                     <div class="bg-emerald-600 p-4 rounded-2xl rounded-tr-none text-white shadow-md max-w-[85%] ml-auto animate-in fade-in slide-in-from-right-2">
@@ -760,10 +779,10 @@ $all_staff = $teacher_populate->fetchAll(PDO::FETCH_OBJ);
                               Swal.fire('Error', response.message, 'error');
                         }
                   },
-                  error: function () {
+                  error: function() {
                         Swal.fire('Error', 'Failed to send reply', 'error');
                   },
-                  complete: function () {
+                  complete: function() {
                         btn.disabled = false;
                         btn.innerHTML = '<i class="bx bx-send text-xl mb-1"></i>';
                   }
@@ -771,7 +790,7 @@ $all_staff = $teacher_populate->fetchAll(PDO::FETCH_OBJ);
       }
 
       // Click outside to close
-      window.onclick = function (event) {
+      window.onclick = function(event) {
             if (event.target == chatModal) {
                   chatModal.classList.add('hidden');
             }
@@ -783,14 +802,14 @@ $all_staff = $teacher_populate->fetchAll(PDO::FETCH_OBJ);
       }
 
       document.addEventListener('DOMContentLoaded', () => {
-            if(typeof window.initGrowthChart === 'function') window.initGrowthChart();
+            if (typeof window.initGrowthChart === 'function') window.initGrowthChart();
 
             // Quick Announcement Logic
             $(document).on('submit', '#quickAnnouncementForm', function(e) {
                   e.preventDefault();
                   const btn = $(this).find('button');
                   const originalHtml = btn.html();
-                  
+
                   btn.prop('disabled', true).html('<i class="bx bxs-loader-dots animate-spin text-lg"></i> Sending...');
 
                   $.ajax({
@@ -799,13 +818,13 @@ $all_staff = $teacher_populate->fetchAll(PDO::FETCH_OBJ);
                         data: $(this).serialize(),
                         success: function(res) {
                               try {
-                                    if(res.status === 'success') {
+                                    if (res.status === 'success') {
                                           Swal.fire('Success', 'Announcement posted successfully!', 'success');
                                           $('#quickAnnouncementForm')[0].reset();
                                     } else {
                                           Swal.fire('Error', res.message || 'Failed to post', 'error');
                                     }
-                              } catch(e) {
+                              } catch (e) {
                                     console.error(e, res);
                                     Swal.fire('Error', 'Unexpected response from server', 'error');
                               }

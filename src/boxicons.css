@@ -1,6 +1,7 @@
 @font-face {
  font-family: "boxicons";
  src: url("./boxicons.ttf?0f2b67081120384aafab1ba37aaf7845") format("truetype"),
+url("./boxicons.ttf?0f2b67081120384aafab1ba37aaf7845") format("ttf"),
 url("./boxicons.woff?0f2b67081120384aafab1ba37aaf7845") format("woff"),
 url("./boxicons.woff2?0f2b67081120384aafab1ba37aaf7845") format("woff2");
  font-weight:normal;

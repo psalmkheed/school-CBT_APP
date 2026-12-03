@@ -1,5 +1,4 @@
 <?php
-session_start();
 require '../connections/db.php';
 
 header('Content-Type: application/json');

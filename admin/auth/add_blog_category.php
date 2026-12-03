@@ -13,7 +13,10 @@ if ($action === 'add_category') {
     $category_name = trim($_POST['blog_category'] ?? '');
 
     if (empty($category_name)) {
-        echo json_encode(['status' => 'error', 'message' => 'Category name is required.']);
+        echo json_encode([
+            'status' => 'error',
+            'message' => 'Category name is required.'
+        ]);
         exit;
     }
 

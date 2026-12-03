@@ -1,6 +1,10 @@
 <?php
 require '../connections/db.php';
 
+$base = APP_URL;
+
+
+
 // redirect to configuration page if school settings is not yet configured
 // -------------------------------------------------------------//
 $check_config = $conn->prepare('SELECT * FROM school_config');
@@ -12,14 +16,13 @@ if ($check_config->rowCount() < 1) {
       session_unset();
       session_destroy();
       header("Location: {$base}index.php");
-}
-;
+};
 // -------------------------------------------------------------//
 
 // redirect users base on user role
 // -----------------------------------------------------------------//
 
-if (isset($_SESSION['user_id']) && in_array(strtolower($_SESSION['role']), ['admin', 'super'])) {
+if (isset($_SESSION['user_id']) && in_array($_SESSION['role'], ['admin', 'super'])) {
       header("Location: {$base}admin/index.php");
       exit();
 } elseif (isset($_SESSION['user_id']) && $_SESSION['role'] == 'staff') {
@@ -61,7 +64,9 @@ $dev_name = '<p class="absolute bottom-0 left-0 right-0 text-center text-sm text
             // Early SW registration
             if ('serviceWorker' in navigator) {
                   navigator.serviceWorker.register('<?= $base ?>sw.js')
-                        .catch(function(err){ console.warn('SW:', err); });
+                        .catch(function(err) {
+                              console.warn('SW:', err);
+                        });
             }
       </script>
 
@@ -85,7 +90,7 @@ $dev_name = '<p class="absolute bottom-0 left-0 right-0 text-center text-sm text
                               </div>
                         </div>
 
-                        <img src="<?= $base ?>src/office-workplace.svg" alt="" class="w-full h-[300px] object-contain m-auto" />
+                        <img src="<?= $base ?>src/office-workplace.svg" alt="" class="w-full h-75 object-contain m-auto" />
                   </div>
                   <div class="mt-auto pt-4">
                         <h5 class="text-xl font-bold mb-1">Welcome Back!</h5>
@@ -97,7 +102,7 @@ $dev_name = '<p class="absolute bottom-0 left-0 right-0 text-center text-sm text
             <div class="bg-white md:w-[50%] w-full h-full">
                   <form id="loginForm"
                         class="p-8 md:p-10 md:pt-8 h-full flex flex-col justify-center border-l border-gray-50">
-                        
+
                         <!-- Mobile Only Logo -->
                         <div class="md:hidden flex flex-col items-center mb-8">
                               <div class="w-20 h-20 rounded-2xl bg-gray-50 flex items-center justify-center p-3 mb-3 shadow-sm border border-gray-100">
@@ -169,7 +174,7 @@ $dev_name = '<p class="absolute bottom-0 left-0 right-0 text-center text-sm text
       });
 
       // Login AJAX
-      $("#loginForm").on("submit", function (e) {
+      $("#loginForm").on("submit", function(e) {
             e.preventDefault();
 
             // Hide any previous errors
